@@ -1,416 +1,46 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#171327">
-<title>مسلسلاتي</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101321"><meta name="description" content="مسلسلاتي V2 — مكتبتك ومشغل المشاهدة">
+<title>مسلسلاتي | V2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#171327;--card:#231d3a;--ink:#f4f1ff;--dim:#a79fc4;--gold:#ffc857;color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Tajawal,system-ui,sans-serif;padding:20px 16px;max-width:720px;margin:auto}
-h1{font-weight:800;font-size:1.8rem;margin-bottom:14px}
-#screen{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;display:grid;place-items:center;text-align:center;box-shadow:0 18px 60px -20px #ffc85766}
-#screen video,#screen iframe{width:100%;height:100%;border:0}
-#screen.site{aspect-ratio:auto;height:75vh}
-#msg .btn{display:inline-block;margin-top:6px}
-#screen p{color:#a79fc4;padding:16px}
-form{display:flex;gap:8px;margin:18px 0 8px}
-input{flex:1;min-width:0;background:var(--card);color:var(--ink);border:1px solid #3b3260;border-radius:12px;padding:13px;font:inherit;direction:ltr}
-button,.btn{background:var(--gold);color:#171327;border:0;border-radius:12px;padding:12px 18px;font:800 1rem Tajawal,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.alt{background:var(--card);color:var(--ink)}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-#tools{margin-top:10px}
-#tools button{flex:1;padding:8px;font-size:.9rem;white-space:nowrap}
-select{background:var(--card);color:var(--ink);border:1px solid #3b3260;border-radius:12px;padding:10px;font:inherit}
-#top{display:none;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
-#bar{display:flex;gap:8px;align-items:center;margin-top:8px}
-#bar[hidden]{display:none}
-#prog{padding:0;direction:ltr}
-#player.fs{position:fixed;inset:0;z-index:9;background:#000}
-#player.fs #screen{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
-#player.fs #screen video{object-fit:contain}
-#player.fs #top{display:flex;position:absolute;top:0;left:0;right:0;z-index:2;padding:8px;background:#000a}
-#player.fs #bar{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:8px;margin:0;background:#000a}
-#player.fs #bar[hidden],#player.fs #tools,#player.fs.idle #top,#player.fs.idle #bar{display:none}
-#msg{color:var(--dim);min-height:1.6em;margin:8px 0}
-h2{font-size:1.1rem;margin:20px 0 8px}
-li{display:flex;gap:8px;margin-bottom:8px;list-style:none}
-ul{padding:0}
-li button:first-child{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;direction:ltr}
-/* واجهة */
-body{background:radial-gradient(120% 50% at 50% 0,#3a2b6b 0,var(--bg) 70%) fixed var(--bg)}
-h1{font-size:2rem;background:linear-gradient(90deg,#ffc857,#ff7a9c);-webkit-background-clip:text;background-clip:text;color:transparent}
-button,.btn{transition:transform .12s}
-button:active{transform:scale(.95)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.alt{border:1px solid #ffffff1a}
-#f button{background:linear-gradient(135deg,#ffc857,#ff9d6c)}
-#tools{display:grid;grid-template-columns:repeat(3,1fr);background:#ffffff0a;padding:8px;border-radius:16px}
-#list li{background:#ffffff0a;padding:6px;border-radius:14px}
-input[type=range]{accent-color:var(--gold)}
-#lock{position:fixed;inset:0;margin:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:24px;text-align:center}
-#lock[hidden]{display:none}
-#login{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:24px;text-align:center}
-#login[hidden],#out[hidden]{display:none}
-dialog{margin:auto;width:min(92vw,420px);background:var(--bg);color:var(--ink);border:1px solid #3b3260;border-radius:16px;padding:16px}
-dialog::backdrop{background:#000a}
-dialog form{display:flex;flex-direction:column;margin:0}
-dialog input{flex:none}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#0c1020;--panel:#151b30;--panel2:#1c2540;--line:#2a3555;--text:#f5f7ff;--muted:#9da9c7;--accent:#e7b85c;--accent2:#ffda87;--good:#43c59e;--bad:#ff7185;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 520px at 80% -10%,#34305d 0%,transparent 65%),var(--bg);color:var(--text);font:500 15px/1.6 Tajawal,system-ui,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.shell{max-width:1180px;margin:auto;padding:18px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#f8d47e,#bd8436);display:grid;place-items:center;color:#1b1b2a;font-size:25px;box-shadow:0 8px 24px #e7b85c33}.brand h1{font-size:1.55rem;margin:0;font-weight:900}.brand p{margin:0;color:var(--muted);font-size:.88rem}.actions,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn{padding:10px 15px;border-radius:12px;background:var(--accent);color:#201a10;font-weight:800}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.danger{background:#4b2637;color:#ffdce2}.btn.small{padding:7px 10px;font-size:.88rem}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.8fr);gap:18px}.panel{background:linear-gradient(160deg,#1a223aee,#12182aee);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}.player-panel{padding:12px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.section-head h2{margin:0;font-size:1.15rem}.muted{color:var(--muted)}.screen{aspect-ratio:16/9;width:100%;background:#03050a;border-radius:15px;overflow:hidden;display:grid;place-items:center;position:relative}.screen video,.screen iframe{width:100%;height:100%;border:0;object-fit:contain}.screen.site{aspect-ratio:auto;height:min(72vh,650px)}.placeholder{text-align:center;padding:20px;color:#aab3ca}.placeholder .playicon{font-size:3rem;color:var(--accent)}.player-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 2px}.player-title strong{font-size:1rem}.player-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}.tool{padding:9px 6px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:.85rem}.tool:hover,.btn.secondary:hover{border-color:var(--accent)}.seekbar{display:flex;align-items:center;gap:8px;margin-top:10px}.seekbar input{flex:1;direction:ltr;accent-color:var(--accent)}.time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.82rem;direction:ltr}.field{width:100%;min-width:0;background:#0e1426;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text)}.field::placeholder{color:#7783a3}.field.ltr{direction:ltr;text-align:left}.playform{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}.metaform{display:grid;grid-template-columns:1fr 1.5fr 100px;gap:8px;margin-top:9px}.library-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{padding:10px;border-radius:13px;background:#ffffff08;border:1px solid #ffffff0d}.stat b{display:block;font-size:1.35rem;color:var(--accent2)}.stat span{font-size:.8rem;color:var(--muted)}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.chip{padding:7px 12px;border-radius:99px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}.chip.active{background:#4a3b23;color:#ffe0a0;border-color:#9b793e}.list{display:grid;gap:8px}.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px;border-radius:13px;background:#ffffff08;border:1px solid #ffffff0c}.item-main{min-width:0;text-align:right;background:none;color:var(--text);padding:0}.item-main b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item-main small{color:var(--muted)}.item-actions{display:flex;gap:5px}.iconbtn{padding:7px 9px;border-radius:9px;background:var(--panel2);color:var(--text);border:1px solid var(--line)}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.side{display:grid;gap:18px;align-content:start}.roomcode{display:flex;gap:8px}.roomcode input{max-width:130px;text-transform:uppercase;letter-spacing:2px}.status{min-height:24px;color:var(--muted);font-size:.9rem}.status.good{color:var(--good)}.status.bad{color:var(--bad)}.divider{height:1px;background:var(--line);margin:13px 0}.modal{border:1px solid var(--line);border-radius:18px;background:#141b2e;color:var(--text);width:min(94vw,470px);padding:18px;box-shadow:var(--shadow)}.modal::backdrop{background:#02040bcc;backdrop-filter:blur(5px)}.modal h3{margin:0 0 12px}.modal form{display:grid;gap:9px}.modal-actions{display:flex;gap:8px;justify-content:flex-start;margin-top:5px}.lockscreen{position:fixed;inset:0;z-index:50;background:radial-gradient(800px 400px at 50% 0,#34305d,transparent 70%),var(--bg);display:grid;place-items:center;padding:20px}.lockbox{width:min(100%,390px);padding:25px;border-radius:22px;border:1px solid var(--line);background:#151b30;box-shadow:var(--shadow);text-align:center}.lockbox .logo{margin:0 auto 12px}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#26324d;border:1px solid #455477;color:white;padding:11px 17px;border-radius:12px;z-index:80;box-shadow:var(--shadow);max-width:90vw;text-align:center}.footer{text-align:center;color:#71809f;font-size:.8rem;margin-top:24px}.filelabel{display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.shell{padding:13px 12px 40px}}
+@media(max-width:560px){.top{align-items:flex-start}.brand h1{font-size:1.25rem}.actions{justify-content:flex-end}.actions .btn{padding:8px 10px;font-size:.84rem}.player-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.metaform{grid-template-columns:1fr 1fr}.metaform #ep{grid-column:auto}.side{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.playform{grid-template-columns:1fr auto}.panel{padding:12px}.shell{padding-inline:10px}}
+</style></head>
 <body>
-<form id="lock"><h1>مسلسلاتي</h1><p id="lt"></p>
-<input id="pw" type="password" autocomplete="off" placeholder="كلمة السر" style="flex:none;width:240px">
-<button>دخول</button><button type="button" class="alt" id="forgot">نسيت كلمة السر</button><p id="le" role="alert"></p></form>
-<div id="login" hidden><h1>مسلسلاتي</h1><p>سجّل الدخول للمتابعة</p><button type="button" id="google">الدخول بحساب Google</button><p id="lerr" role="alert"></p></div>
-<h1>مسلسلاتي</h1>
-<div class="row" id="room" style="margin-bottom:10px">
-  <input id="code" placeholder="رمز الغرفة" maxlength="6" style="max-width:150px">
-  <button type="button" class="alt" id="join">انضمام</button>
-  <button type="button" class="alt" id="make">غرفة جديدة</button>
-  <button type="button" class="alt" id="out" hidden>خروج من الحساب</button>
-</div>
-<p id="rs" style="margin-bottom:10px"></p>
-<div id="player">
-<div id="top"><strong id="now"></strong><button type="button" class="alt" id="exit">خروج</button></div>
-<div id="screen"><p>الصق رابط الحلقة وستبدأ هنا</p></div>
-<div id="bar" hidden><button type="button" class="alt" id="pp">إيقاف</button><input type="range" id="prog" min="0" max="1000" value="0" aria-label="التقدم"><span id="time" dir="ltr"></span></div>
-<div class="row" id="tools">
-  <button type="button" class="alt" id="full">ملء الشاشة</button>
-  <button type="button" class="alt" id="dl">تنزيل</button>
-  <button type="button" class="alt" id="pip">نافذة عائمة</button>
-  <button type="button" class="alt" id="fit">ملء الإطار</button>
-  <button type="button" class="alt" id="loop">تكرار: لا</button>
-  <button type="button" class="alt" id="pick">فيديو من الهاتف</button>
-  <input type="file" id="file" accept="video/*" hidden>
-  <button type="button" class="alt" id="turn">تدوير</button>
-  <button type="button" class="alt" id="zin">تكبير</button>
-  <button type="button" class="alt" id="zout">تصغير</button>
-  <button type="button" class="alt" id="back">−10 ث</button>
-  <button type="button" class="alt" id="fwd">+10 ث</button>
-  <button type="button" class="alt" id="speed">السرعة 1×</button>
-</div>
-</div>
-<form id="f">
-  <input id="url" inputmode="url" placeholder="https://..." aria-label="رابط الحلقة">
-  <button>شغّل</button>
-</form>
-<div class="row" style="margin-bottom:8px">
-  <select id="kind" aria-label="النوع"><option value="s">مسلسل</option><option value="m">فيلم</option></select>
-  <input id="name" placeholder="اسم العمل" style="direction:rtl">
-  <input id="ep" type="number" min="1" placeholder="الحلقة" style="max-width:90px">
-</div>
-<div class="row">
-  <button class="alt" id="paste" type="button">لصق وتشغيل</button>
-  <button class="alt" id="next" type="button">الحلقة التالية</button>
-</div>
-<p id="msg" role="status"></p>
-<h2>قاعدة بياناتي</h2>
-<input id="q" placeholder="ابحث بالاسم" style="width:100%;margin-bottom:8px;direction:rtl">
-<div class="row" style="margin-bottom:8px"><button type="button" class="alt" id="exp">حفظ نسخة احتياطية</button><button type="button" class="alt" id="imp">استرجاع نسخة</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
-<dialog id="ed"><form method="dialog">
-<input id="en" placeholder="اسم العمل" style="direction:rtl">
-<select id="ek"><option value="s">مسلسل</option><option value="m">فيلم</option></select>
-<input id="ee" type="number" min="1" placeholder="الحلقة">
-<input id="eu" placeholder="الرابط">
-<input id="eo" placeholder="ملاحظة" style="direction:rtl">
-<div class="row"><button value="ok">حفظ</button><button value="no" class="alt">إلغاء</button></div>
-</form></dialog>
-<div class="row" id="filter" style="margin-bottom:8px"><button type="button" class="alt" data-f="">الكل</button><button type="button" class="alt" data-f="m">أفلام</button><button type="button" class="alt" data-f="s">مسلسلات</button></div>
-<ul id="list"></ul>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-database-compat.js"></script>
+<div id="lockscreen" class="lockscreen"><div class="lockbox"><div class="logo">▶</div><h1 style="margin:0">مسلسلاتي</h1><p class="muted" id="lockHint">أنشئ رمز دخول محلياً لحماية التطبيق على هذا الجهاز</p><form id="lockForm" style="display:grid;gap:10px;margin-top:16px"><input class="field ltr" id="lockPass" type="password" minlength="4" placeholder="رمز الدخول" autocomplete="current-password" required><button class="btn">دخول</button></form><button class="btn secondary small" id="resetLock" style="margin-top:10px">إعادة ضبط رمز الدخول</button><p class="muted" style="font-size:.78rem;margin:12px 0 0">إعادة ضبط الرمز لا تحذف مكتبتك أو سجل المشاهدة.</p><p id="lockError" class="status bad"></p></div></div>
+<div class="shell" id="app">
+<header class="top"><div class="brand"><div class="logo">▶</div><div><h1>مسلسلاتي <span style="color:var(--accent);font-size:.85em">V2.0</span></h1><p>مكتبتك السينمائية ومكانك للمشاهدة</p></div></div><div class="actions"><button class="btn secondary" id="themeBtn">☀ المظهر</button><button class="btn secondary" id="googleBtn">حساب Google</button><button class="btn secondary hidden" id="logoutBtn">خروج</button></div></header>
+<div class="layout"><main>
+<section class="panel player-panel"><div class="section-head"><h2>مشغل الفيديو</h2><span class="muted" id="playerBadge">جاهز للمشاهدة</span></div><div id="screen" class="screen"><div class="placeholder"><div class="playicon">▷</div><b>أهلاً بك في مسلسلاتي</b><p>أدخل رابط الحلقة لتبدأ المشاهدة</p></div></div><div class="player-title"><strong id="now">لا يوجد محتوى قيد التشغيل</strong><button class="btn secondary small" id="exitFull">إغلاق ملء الشاشة</button></div><div class="seekbar hidden" id="seekbar"><button class="tool" id="playPause">▶</button><input type="range" id="progress" min="0" max="1000" value="0"><span class="time" id="time">00:00 / 00:00</span></div>
+<div class="player-tools"><button class="tool" id="full">⛶ ملء الشاشة</button><button class="tool" id="pip">▣ نافذة عائمة</button><button class="tool" id="download">↓ تنزيل</button><button class="tool" id="fit">▣ ملء الإطار</button><button class="tool" id="loop">↻ تكرار: لا</button><button class="tool" id="pick">▤ فيديو الهاتف</button><button class="tool" id="rotate">⟳ تدوير</button><button class="tool" id="zoomIn">＋ تكبير</button><button class="tool" id="zoomOut">－ تصغير</button><button class="tool" id="back">−10 ث</button><button class="tool" id="forward">＋10 ث</button><button class="tool" id="speed">السرعة 1×</button><input id="localVideo" type="file" accept="video/*" hidden></div>
+<form id="playForm" class="playform"><input class="field ltr" id="url" inputmode="url" placeholder="https:// رابط الفيديو أو الحلقة" aria-label="رابط الحلقة"><button class="btn">تشغيل</button></form><div class="metaform"><select class="field" id="kind"><option value="s">مسلسل</option><option value="m">فيلم</option></select><input class="field" id="name" placeholder="اسم العمل"><input class="field" id="ep" type="number" min="1" placeholder="الحلقة"></div><div class="row" style="margin-top:9px"><button class="btn secondary small" id="paste">لصق وتشغيل</button><button class="btn secondary small" id="next">الحلقة التالية</button><button class="btn secondary small" id="saveCurrent">حفظ في مكتبتي</button></div><p id="message" class="status" role="status"></p></section>
+<section class="panel" style="margin-top:18px"><div class="library-head"><div><h2 style="margin:0">مكتبتي</h2><small class="muted">أعمالك المحفوظة وروابط الحلقات</small></div><button class="btn small" id="addItem">＋ إضافة عمل</button></div><div class="stats"><div class="stat"><b id="totalCount">0</b><span>إجمالي العناصر</span></div><div class="stat"><b id="seriesCount">0</b><span>مسلسلات</span></div><div class="stat"><b id="movieCount">0</b><span>أفلام</span></div></div><input class="field" id="search" placeholder="⌕ ابحث عن اسم العمل أو الرابط" style="direction:rtl"><div class="filters"><button class="chip active" data-filter="">الكل</button><button class="chip" data-filter="s">مسلسلات</button><button class="chip" data-filter="m">أفلام</button></div><div id="list" class="list"></div></section>
+</main><aside class="side"><section class="panel"><div class="section-head"><h2>مشاهدة جماعية</h2><span>👥</span></div><p class="muted" style="margin:0 0 12px">أنشئ غرفة وشارك الرمز مع أصدقائك لمزامنة تشغيل الفيديو المباشر.</p><div class="roomcode"><input class="field ltr" id="roomCode" maxlength="6" placeholder="ABC123"><button class="btn" id="joinRoom">انضمام</button></div><button class="btn secondary" id="createRoom" style="width:100%;margin-top:8px">＋ إنشاء غرفة جديدة</button><div class="divider"></div><div class="row" style="justify-content:space-between"><span class="muted">حالة الغرفة</span><b id="roomState">غير متصل</b></div><p class="status" id="roomStatus"></p></section>
+<section class="panel"><div class="section-head"><h2>إدارة البيانات</h2><span>💾</span></div><p class="muted" style="margin-top:0">احفظ مكتبتك في ملف واستعدها على أي جهاز.</p><div class="row"><button class="btn" id="export">⬇ نسخة احتياطية</button><button class="btn secondary" id="import">⬆ استرجاع نسخة</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><div class="divider"></div><div class="row" style="justify-content:space-between"><span class="muted">آخر حفظ محلي</span><b id="savedAt">—</b></div><p class="muted" style="font-size:.8rem">تُحفظ التغييرات تلقائياً على هذا الجهاز. احتفظ بنسخة احتياطية دورية.</p></section>
+<section class="panel"><div class="section-head"><h2>الحساب</h2><span>🔐</span></div><p class="muted" id="authState">يمكنك تسجيل الدخول بحساب Google لاستخدام الغرف المشتركة.</p><button class="btn secondary" id="changePass" style="width:100%">تغيير رمز الدخول المحلي</button><p class="muted" style="font-size:.78rem;margin-bottom:0">رمز الدخول المحلي حماية لهذا الجهاز فقط، وليس بديلاً عن تسجيل الدخول الآمن.</p></section></aside></div><div class="footer">مسلسلاتي V2.0 · صُمم للمشاهدة وتنظيم مكتبتك الشخصية</div></div>
+<dialog class="modal" id="editor"><form id="editForm"><h3 id="editTitle">إضافة عمل إلى مكتبتي</h3><input class="field" id="editName" placeholder="اسم العمل" required><select class="field" id="editKind"><option value="s">مسلسل</option><option value="m">فيلم</option></select><input class="field" id="editEp" type="number" min="1" placeholder="رقم الحلقة"><input class="field ltr" id="editUrl" placeholder="رابط الحلقة https://" required><textarea class="field" id="editNote" rows="2" placeholder="ملاحظة (اختياري)"></textarea><div class="modal-actions"><button class="btn">حفظ</button><button class="btn secondary" type="button" id="cancelEdit">إلغاء</button></div></form></dialog><div id="toast" class="toast hidden"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-let items=[],hls,current='';
-try{items=JSON.parse(localStorage.getItem('series'))||[]}catch(e){}
-const save=()=>{try{localStorage.setItem('series',JSON.stringify(items))}catch(e){}};
-const say=t=>$('msg').textContent=t;
-
-function frame(src){
-  const f=document.createElement('iframe');
-  f.src=src;f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;
-  f.referrerPolicy='strict-origin-when-cross-origin';
-  return f;
-}
-function external(u){
-  const p=document.createElement('p'),a=document.createElement('a');
-  a.className='btn';a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.textContent='افتح الحلقة';
-  p.append(a);return p;
-}
-function play(text){
-  let u;
-  try{u=new URL(text.trim());if(!/^https?:$/.test(u.protocol))throw 0}
-  catch(e){return say('الرابط غير صحيح. يجب أن يبدأ بـ https://')}
-  current=u.href;$('url').value=current;say('');
-  if(hls){hls.destroy();hls=null}
-  $('screen').classList.remove('site');
-  const host=u.hostname.replace(/^(www|m)\./,''),path=u.pathname;
-  const web=location.protocol.startsWith('http');
-  let el,m;
-  const yt=host==='youtu.be'?path.slice(1):host==='youtube.com'?(u.searchParams.get('v')||(path.match(/\/(?:shorts|embed|live)\/([\w-]+)/)||[])[1]):null;
-  if(yt&&web) el=frame('https://www.youtube.com/embed/'+encodeURIComponent(yt)+'?autoplay=1');
-  else if(host==='vimeo.com'&&(m=path.match(/^\/(\d+)/))) el=frame('https://player.vimeo.com/video/'+m[1]+'?autoplay=1');
-  else if((host==='dailymotion.com'&&(m=path.match(/\/video\/(\w+)/)))||(host==='dai.ly'&&(m=path.match(/\/(\w+)/)))) el=frame('https://www.dailymotion.com/embed/video/'+m[1]+'?autoplay=1');
-  else if(/\.(mp4|webm|ogg|m4v|m3u8)$/i.test(path)){
-    el=document.createElement('video');el.controls=true;el.autoplay=true;el.playsInline=true;
-    const link=current;
-    el.onloadedmetadata=()=>{const i=items.find(x=>x.u===link);if(i&&i.t&&i.t<el.duration-10)el.currentTime=i.t};
-    el.ontimeupdate=()=>{const i=items.find(x=>x.u===link);if(i&&el.currentTime>5){i.t=el.currentTime;save()}};
-    el.onerror=()=>say('تعذّر تشغيل هذا الفيديو. تأكد من أن الرابط ما زال يعمل.');
-    if(/\.m3u8$/i.test(path)&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(current);hls.attachMedia(el)}
-    else el.src=current;
-  }else{
-    el=frame('about:blank');
-    // بدون allow-popups وallow-top-navigation: لا نوافذ منبثقة ولا تحويل للصفحة
-    el.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');
-    el.src=current;$('screen').classList.add('site');
-    say('الصفحات المنبثقة محظورة. إذا بقيت الشاشة فارغة فالموقع يمنع فتحه داخل التطبيقات. ');
-    const a=external(current).firstChild;a.textContent='افتحه في المتصفح (بدون حظر)';$('msg').append(a);
-  }
-  $('screen').replaceChildren(el);
-  zoom=1;rate=1;$('speed').textContent='السرعة 1×';$('loop').textContent='تكرار: لا';
-  const old=items.find(x=>x.u===current);
-  const it=old||{u:current,t:0,k:$('kind').value,n:$('name').value.trim(),e:$('ep').value};
-  $('kind').value=it.k||'s';$('name').value=it.n||'';$('ep').value=it.e||'';
-  $('now').textContent=label(it);filled=true;
-  items=[it,...items.filter(x=>x.u!==current)].slice(0,500);
-  save();render();
-  if(typeof send==='function'&&document.readyState!=='loading')send();
-}
-let filter='',filled=false;
-function fresh(){if(filled){$('name').value='';$('ep').value='';filled=false}}
-['name','ep'].forEach(id=>$(id).addEventListener('input',()=>filled=false));
-function label(i){return (i.n||i.u.replace(/^https?:\/\/(www\.)?/,''))+(i.k!=='m'&&i.e?' - الحلقة '+i.e:'')}
-function render(){
-  $('list').replaceChildren(...items.filter(i=>(!filter||(i.k||'s')===filter)&&((i.n||'')+i.u).toLowerCase().includes($('q').value.trim().toLowerCase())).map(i=>{
-    const li=document.createElement('li'),a=document.createElement('button'),d=document.createElement('button');
-    a.className=d.className='alt';a.textContent=label(i);if(i.n)a.style.direction='rtl';d.textContent='حذف';
-    a.onclick=()=>play(i.u);
-    d.onclick=()=>{items=items.filter(x=>x!==i);save();render()};
-    const g=document.createElement('button');g.type='button';g.className='alt';g.textContent='تعديل';g.onclick=()=>edit(i);
-    if(i.o)a.textContent+=' • '+i.o;
-    li.append(a,g,d);return li;
-  }));
-}
-$('f').onsubmit=e=>{e.preventDefault();play($('url').value)};
-$('url').onpaste=()=>setTimeout(()=>play($('url').value));
-$('paste').onclick=async()=>{
-  try{const t=await navigator.clipboard.readText();if(t.trim()!==current)fresh();play(t)}
-  catch(e){$('url').focus();say('اضغط مطوّلاً على خانة الرابط ثم اختر «لصق».')}
-};
-$('next').onclick=()=>{
-  // يزيد آخر رقم في الرابط بواحد
-  const m=current.match(/^(https?:\/\/[^/]+\/.*?)(\d+)(\D*?)$/);
-  const ext=current.match(/\.(mp4|m4v|m3u8|webm|ogg)(\?.*)?$/i);
-  const base=ext?current.slice(0,ext.index):current;
-  const n=(ext?base.match(/^(https?:\/\/[^/]+\/.*?)(\d+)(\D*)$/):m);
-  if(!n)return say('لا يوجد رقم حلقة في هذا الرابط.');
-  if($('ep').value)$('ep').value=+$('ep').value+1;
-  play(n[1]+String(+n[2]+1).padStart(n[2].length,'0')+n[3]+(ext?ext[0]:''));
-};
-let zoom=1,rate=1;
-const video=()=>$('screen').querySelector('video');
-function setZoom(z){
-  zoom=Math.min(2.5,Math.max(.5,z));
-  const c=$('screen').firstElementChild;if(c)c.style.transform='scale('+zoom+')';
-}
-$('zin').onclick=()=>setZoom(zoom+.25);
-$('zout').onclick=()=>setZoom(zoom-.25);
-async function full(){
-  $('player').classList.add('fs');wake();
-  try{if(!document.fullscreenElement)await $('player').requestFullscreen()}catch(e){}
-  const v=video();if(v)v.controls=false;
-  try{await screen.orientation.lock('landscape')}catch(e){}
-}
-function leave(){
-  $('player').classList.remove('fs','idle');
-  const v=video();if(v)v.controls=true;
-  try{screen.orientation.unlock()}catch(e){}
-  if(document.fullscreenElement)document.exitFullscreen();
-}
-$('full').onclick=full;
-$('dl').onclick=()=>{
-  if(!/\.(mp4|webm|m4v|ogg)(\?|#|$)/i.test(current))return say('التنزيل متاح لروابط الفيديو المباشرة فقط (مثل mp4).');
-  const a=document.createElement('a');
-  a.href=current;a.download='';a.target='_blank';a.rel='noopener noreferrer';
-  document.body.append(a);a.click();a.remove();
-  say('إذا فُتح الفيديو بدل تنزيله، اضغط ⋮ داخل المشغّل ثم «تنزيل».');
-};
-$('turn').onclick=async()=>{
-  try{
-    const to=screen.orientation.type.startsWith('portrait')?'landscape':'portrait';
-    await full();
-    await screen.orientation.lock(to);
-  }catch(e){say('فعّل التدوير التلقائي في هاتفك ثم أدره.')}
-};
-function seek(n){const v=video();v?v.currentTime+=n:say('هذا الزر يعمل مع روابط الفيديو المباشرة فقط.')}
-$('back').onclick=()=>seek(-10);
-$('fwd').onclick=()=>seek(10);
-$('speed').onclick=()=>{
-  const v=video();if(!v)return say('هذا الزر يعمل مع روابط الفيديو المباشرة فقط.');
-  rate=rate>=2?1:rate+.25;v.playbackRate=rate;$('speed').textContent='السرعة '+rate+'×';
-};
-['kind','name','ep'].forEach(id=>$(id).onchange=()=>{
-  const i=items.find(x=>x.u===current);if(!i||$('url').value!==current)return;
-  i.k=$('kind').value;i.n=$('name').value.trim();i.e=$('ep').value;$('now').textContent=label(i);save();render();
-});
-$('url').oninput=fresh;
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
-const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-setInterval(()=>{
-  const v=video();$('bar').hidden=!v;if(!v)return;
-  $('pp').textContent=v.paused?'تشغيل':'إيقاف';
-  if(v.duration&&isFinite(v.duration)){$('prog').value=v.currentTime/v.duration*1000;$('time').textContent=clock(v.currentTime)+' / '+clock(v.duration)}
-},500);
-$('pp').onclick=()=>{const v=video();v&&(v.paused?v.play():v.pause())};
-$('prog').oninput=()=>{const v=video();if(v&&isFinite(v.duration))v.currentTime=$('prog').value/1000*v.duration};
-$('exit').onclick=leave;
-let timer;
-function wake(){
-  $('player').classList.remove('idle');clearTimeout(timer);
-  timer=setTimeout(()=>$('player').classList.add('idle'),3000);
-}
-['pointerdown','pointermove','input'].forEach(n=>$('player').addEventListener(n,wake));
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)leave()});
-const need=()=>{const v=video();if(!v)say('هذا الزر يعمل مع الفيديو المباشر فقط.');return v};
-$('pip').onclick=async()=>{
-  const v=need();if(!v)return;
-  try{document.pictureInPictureElement?await document.exitPictureInPicture():await v.requestPictureInPicture()}
-  catch(e){say('النافذة العائمة غير مدعومة هنا.')}
-};
-$('fit').onclick=()=>{const v=need();if(v)v.style.objectFit=v.style.objectFit==='cover'?'contain':'cover'};
-$('loop').onclick=()=>{const v=need();if(v){v.loop=!v.loop;$('loop').textContent='تكرار: '+(v.loop?'نعم':'لا')}};
-$('pick').onclick=()=>$('file').click();
-let blob;
-$('file').onchange=()=>{
-  const f=$('file').files[0];if(!f)return;
-  if(hls){hls.destroy();hls=null}
-  if(blob)URL.revokeObjectURL(blob);
-  blob=URL.createObjectURL(f);current='';
-  const v=document.createElement('video');
-  v.src=blob;v.controls=true;v.autoplay=true;v.playsInline=true;
-  v.onerror=()=>say('صيغة هذا الملف غير مدعومة في المتصفح.');
-  $('screen').classList.remove('site');$('screen').replaceChildren(v);
-  $('now').textContent=f.name;$('url').value='';zoom=1;rate=1;
-  $('speed').textContent='السرعة 1×';$('loop').textContent='تكرار: لا';say(f.name);
-};
-// نقرتان على يمين الفيديو للتقديم وعلى يساره للرجوع
-$('screen').addEventListener('dblclick',e=>{
-  const v=video();if(!v)return;
-  const r=$('screen').getBoundingClientRect();
-  v.currentTime+=e.clientX>r.left+r.width/2?10:-10;
-});
-// ضع هنا إعدادات مشروع Firebase مكان null
-const FIREBASE={
-  apiKey:"AIzaSyA554xb9R93xUYWLUZnyq0ynZC_GFrcrAQ",
-  authDomain:"masalsalati.firebaseapp.com",
-  databaseURL:"https://masalsalati-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId:"masalsalati",
-  storageBucket:"masalsalati.firebasestorage.app",
-  messagingSenderId:"208310042451",
-  appId:"1:208310042451:web:c048ebcef34cfae4ab6ba6"
-};
-let ref,offset=0,quiet=0,me=Math.random().toString(36).slice(2);
-const rs=t=>$('rs').textContent=t;
-function send(){
-  if(!ref||Date.now()<quiet||!current)return;
-  const v=video();
-  ref.set({url:current,playing:v?!v.paused:false,time:v?v.currentTime:0,at:firebase.database.ServerValue.TIMESTAMP,by:me})
-    .catch(()=>rs('تعذّرت المزامنة.'));
-}
-function apply(d){
-  if(!d||d.by===me||!/^https?:/.test(d.url))return;
-  quiet=Date.now()+1500;
-  if(d.url!==current){fresh();play(d.url)}
-  const v=video();if(!v)return;
-  const go=()=>{
-    quiet=Date.now()+1500;
-    const t=d.time+(d.playing?Math.max(0,Date.now()+offset-d.at)/1000:0);
-    if(Math.abs(v.currentTime-t)>1)v.currentTime=t;
-    d.playing?v.play().catch(()=>rs('اضغط تشغيل للمزامنة.')):v.pause();
-  };
-  v.readyState?go():v.addEventListener('loadedmetadata',go,{once:true});
-}
-function join(c){
-  if(!FIREBASE)return rs('المشاهدة المشتركة تحتاج إعداد Firebase أولًا.');
-  if(!/^[A-Z0-9]{6}$/.test(c))return rs('الرمز يتكون من 6 أحرف أو أرقام.');
-  if(ref)ref.off();
-  ref=firebase.database().ref('rooms/'+c);$('code').value=c;rs('أنت في الغرفة '+c);
-  ref.on('value',x=>apply(x.val()),()=>rs('تعذّر دخول الغرفة.'));
-}
-['play','pause','seeked'].forEach(n=>$('screen').addEventListener(n,send,true));
-$('f').addEventListener('submit',()=>send());
-$('join').onclick=()=>join($('code').value.trim().toUpperCase());
-$('make').onclick=()=>{join(Math.random().toString(36).slice(2,8).toUpperCase().padEnd(6,'X'));send()};
-if(FIREBASE){
-  $('login').hidden=false;
-  if(window.firebase&&firebase.database){
-    firebase.initializeApp(FIREBASE);
-    firebase.auth().onAuthStateChanged(u=>{
-      $('login').hidden=!!u;$('out').hidden=!u;
-      if(u)firebase.database().ref('.info/serverTimeOffset').on('value',x=>offset=x.val()||0);
-      else{if(ref)ref.off();ref=null}
-    });
-    $('google').onclick=()=>firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())
-      .catch(e=>$('lerr').textContent='تعذّر الدخول: '+e.code);
-    $('out').onclick=()=>{$('screen').replaceChildren();firebase.auth().signOut()};
-  }else $('lerr').textContent='تعذّر التحميل، تأكد من الإنترنت.';
-}
-// قفل محلي على هذا الهاتف (ليس حماية من خبير)
-const hash=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.codePointAt(0),16777619);return String(h>>>0)};
-let saved=null;try{saved=localStorage.getItem('pw')}catch(e){}
-$('lt').textContent=saved?'أدخل كلمة السر':'اختر كلمة سر جديدة (4 خانات على الأقل)';
-$('forgot').hidden=!saved;
-$('lock').onsubmit=e=>{
-  e.preventDefault();const v=$('pw').value;
-  if(!saved){
-    if(v.length<4){$('le').textContent='كلمة السر قصيرة.';return}
-    saved=hash(v);try{localStorage.setItem('pw',saved)}catch(x){}
-  }else if(hash(v)!==saved){$('le').textContent='كلمة السر خاطئة.';return}
-  $('lock').hidden=true;$('pw').value='';
-};
-let sure=false;
-$('forgot').onclick=()=>{
-  if(!sure){sure=true;$('le').textContent='سيُحذف سجل المشاهدة. اضغط مرة ثانية للتأكيد.';return}
-  try{localStorage.removeItem('pw');localStorage.removeItem('series')}catch(e){}
-  location.reload();
-};
-let editing;
-function edit(i){
-  editing=i;$('en').value=i.n||'';$('ek').value=i.k||'s';$('ee').value=i.e||'';$('eu').value=i.u;$('eo').value=i.o||'';
-  $('ed').returnValue='';$('ed').showModal();
-}
-$('ed').onclose=()=>{
-  if($('ed').returnValue!=='ok')return;
-  const u=$('eu').value.trim();
-  if(!/^https?:\/\//i.test(u))return say('الرابط غير صحيح، لم يُحفظ التعديل.');
-  if(u!==editing.u)editing.t=0;
-  Object.assign(editing,{u,n:$('en').value.trim(),k:$('ek').value,e:$('ee').value,o:$('eo').value.trim()});
-  save();render();
-};
-$('q').oninput=render;
-$('exp').onclick=()=>{
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(items)],{type:'application/json'}));
-  a.download='masalsalati-backup.json';document.body.append(a);a.click();a.remove();
-};
-$('imp').onclick=()=>$('impf').click();
-$('impf').onchange=async()=>{
-  try{
-    const data=JSON.parse(await $('impf').files[0].text()).filter(x=>x&&/^https?:/.test(x.u));
-    const have=new Set(items.map(x=>x.u));
-    items=[...items,...data.filter(x=>!have.has(x.u))].slice(0,500);
-    save();render();say('تم استرجاع النسخة.');
-  }catch(e){say('هذا الملف ليس نسخة صحيحة.')}
-  $('impf').value='';
-};
-render();
-</script>
-</body>
-</html>
+(()=>{'use strict';const $=id=>document.getElementById(id);const STORE='series',PASS='masalsalati.pass.v2',OLDPASS='pw',THEME='masalsalati.theme';let items=[],filter='',current='',hls=null,blobUrl='',zoom=1,rate=1,editing=null,roomRef=null,quietUntil=0,offset=0,clientId=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2),toastTimer;
+const FIREBASE={apiKey:'AIzaSyA554xb9R93xUYWLUZnyq0ynZC_GFrcrAQ',authDomain:'masalsalati.firebaseapp.com',databaseURL:'https://masalsalati-default-rtdb.europe-west1.firebasedatabase.app',projectId:'masalsalati',storageBucket:'masalsalati.firebasestorage.app',messagingSenderId:'208310042451',appId:'1:208310042451:web:c048ebcef34cfae4ab6ba6'};
+const say=(t,type='')=>{const e=$('message');e.textContent=t;e.className='status '+type};const roomSay=(t,type='')=>{$('roomStatus').textContent=t;$('roomStatus').className='status '+type};function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.add('hidden'),2600)}
+function load(){try{const x=JSON.parse(localStorage.getItem(STORE)||'[]');items=Array.isArray(x)?x.filter(v=>v&&typeof v.u==='string'&&/^https?:/i.test(v.u)).slice(0,1000):[]}catch{items=[]}render();$('savedAt').textContent=localStorage.getItem('masalsalati.saved')||'—'}function save(){try{localStorage.setItem(STORE,JSON.stringify(items));const t=new Date().toLocaleString('ar-DZ');localStorage.setItem('masalsalati.saved',t);$('savedAt').textContent=t}catch(e){say('تعذّر الحفظ: مساحة التخزين قد تكون ممتلئة.','bad')}}
+const label=i=>(i.n||domain(i.u))+(i.k!=='m'&&i.e?' · الحلقة '+i.e:'');function domain(u){try{return new URL(u).hostname}catch{return u}}function render(){const q=$('search').value.trim().toLowerCase(),filtered=items.filter(i=>(!filter||(i.k||'s')===filter)&&((i.n||'')+' '+i.u+' '+(i.o||'')).toLowerCase().includes(q));$('totalCount').textContent=items.length;$('seriesCount').textContent=items.filter(i=>(i.k||'s')==='s').length;$('movieCount').textContent=items.filter(i=>i.k==='m').length;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));const list=$('list');list.replaceChildren();if(!filtered.length){const d=document.createElement('div');d.className='empty';d.textContent=items.length?'لا توجد نتائج مطابقة للبحث.':'مكتبتك فارغة حالياً. أضف أول فيلم أو مسلسل.';list.append(d);return}filtered.forEach(i=>{const row=document.createElement('div');row.className='item';const main=document.createElement('button');main.className='item-main';const b=document.createElement('b');b.textContent=label(i);const small=document.createElement('small');small.textContent=(i.k==='m'?'فيلم':'مسلسل')+(i.t>0?' · استكمال من '+clock(i.t):'')+(i.o?' · '+i.o:'');main.append(b,small);main.onclick=()=>play(i.u);const acts=document.createElement('div');acts.className='item-actions';const edit=document.createElement('button');edit.className='iconbtn';edit.textContent='تعديل';edit.onclick=()=>openEditor(i);const del=document.createElement('button');del.className='iconbtn';del.textContent='حذف';del.onclick=()=>{if(confirm('حذف هذا العنصر من مكتبتك؟')){items=items.filter(x=>x!==i);save();render()}};acts.append(edit,del);row.append(main,acts);list.append(row)})}
+function clock(n){n=Math.max(0,Math.floor(n||0));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}const video=()=>$('screen').querySelector('video');function frame(src){const f=document.createElement('iframe');f.src=src;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';return f}
+function play(raw){let u;try{u=new URL(String(raw||'').trim());if(!['http:','https:'].includes(u.protocol))throw 0}catch{return say('الرابط غير صحيح. استخدم رابطاً يبدأ بـ https://','bad')}current=u.href;$('url').value=current;if(hls){hls.destroy();hls=null}if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}$('screen').classList.remove('site');let el;const host=u.hostname.replace(/^(www|m)\./,''),path=u.pathname;let id=null,m; if(host==='youtu.be')id=path.slice(1);else if(host==='youtube.com'||host==='youtube-nocookie.com')id=u.searchParams.get('v')||(path.match(/^\/(?:shorts|embed|live)\/([\w-]+)/)||[])[1];if(id)el=frame('https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1');else if(host==='vimeo.com'&&(m=path.match(/^\/(\d+)/)))el=frame('https://player.vimeo.com/video/'+m[1]+'?autoplay=1');else if((host==='dailymotion.com'&&(m=path.match(/\/video\/([\w]+)/)))||(host==='dai.ly'&&(m=path.match(/\/([\w]+)/))))el=frame('https://www.dailymotion.com/embed/video/'+m[1]+'?autoplay=1');else if(/\.(mp4|webm|ogg|m4v|m3u8)$/i.test(path)){el=document.createElement('video');el.controls=true;el.autoplay=true;el.playsInline=true;el.preload='metadata';el.addEventListener('loadedmetadata',()=>{const i=items.find(x=>x.u===current);if(i&&i.t>5&&i.t<el.duration-10)el.currentTime=i.t});el.addEventListener('timeupdate',()=>{const i=items.find(x=>x.u===current);if(i&&el.currentTime>5){i.t=el.currentTime;saveProgressDebounced()}});el.addEventListener('error',()=>say('تعذّر تشغيل الفيديو. تحقق من الرابط أو الصيغة.','bad'));if(/\.m3u8$/i.test(path)&&window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:true});hls.loadSource(current);hls.attachMedia(el)}else if(el.canPlayType('application/vnd.apple.mpegurl'))el.src=current;else el.src=current}else{el=frame(current);$('screen').classList.add('site');say('هذا رابط صفحة ويب. قد يمنع الموقع تشغيله داخل إطار؛ جرّب فتح الرابط في المتصفح.');const a=document.createElement('a');a.href=current;a.target='_blank';a.rel='noopener noreferrer';a.className='btn secondary small';a.textContent='فتح في المتصفح';$('message').append(' ',a)}$('screen').replaceChildren(el);const it=items.find(x=>x.u===current);$('kind').value=it?.k||'s';$('name').value=it?.n||'';$('ep').value=it?.e||'';$('now').textContent=it?label(it):($('name').value||domain(current));$('playerBadge').textContent='قيد التشغيل';$('seekbar').classList.toggle('hidden',!el.matches('video'));zoom=1;rate=1;$('speed').textContent='السرعة 1×';$('loop').textContent='↻ تكرار: لا';if(!it){items.unshift({u:current,t:0,k:$('kind').value,n:$('name').value.trim(),e:$('ep').value,o:''});items=items.slice(0,1000);save()}render();sendRoomState()}
+let saveTimer;function saveProgressDebounced(){clearTimeout(saveTimer);saveTimer=setTimeout(save,2500)}$('playForm').onsubmit=e=>{e.preventDefault();play($('url').value)};$('url').addEventListener('paste',()=>setTimeout(()=>{if($('url').value.trim())play($('url').value)},100));$('paste').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t.trim())play(t);else say('الحافظة فارغة')}catch{$('url').focus();say('اضغط مطولاً على خانة الرابط واختر لصق.')}};$('next').onclick=()=>{if(!current)return say('شغّل حلقة أولاً.');const ext=current.match(/\.(mp4|m4v|m3u8|webm|ogg)(\?.*)?$/i),base=ext?current.slice(0,ext.index):current,m=base.match(/^(.*?)(\d+)(\D*)$/);if(!m)return say('لم أجد رقم الحلقة في نهاية الرابط.');if($('ep').value)$('ep').value=+ $('ep').value+1;play(m[1]+String(+m[2]+1).padStart(m[2].length,'0')+m[3]+(ext?ext[0]:''))};$('saveCurrent').onclick=()=>{if(!current)return say('لا يوجد رابط لحفظه.');const i=items.find(x=>x.u===current);if(i){i.n=$('name').value.trim();i.k=$('kind').value;i.e=$('ep').value}else items.unshift({u:current,n:$('name').value.trim(),k:$('kind').value,e:$('ep').value,t:0,o:''});save();render();toast('تم حفظ العمل في مكتبتك')};['name','ep','kind'].forEach(id=>$(id).addEventListener('change',()=>{const i=items.find(x=>x.u===current);if(i){i.n=$('name').value.trim();i.e=$('ep').value;i.k=$('kind').value;$('now').textContent=label(i);save();render()}}));$('search').oninput=render;document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+function openEditor(i){editing=i||null;$('editTitle').textContent=i?'تعديل العمل':'إضافة عمل';$('editName').value=i?.n||$('name').value||'';$('editKind').value=i?.k||$('kind').value;$('editEp').value=i?.e||$('ep').value||'';$('editUrl').value=i?.u||current||'';$('editNote').value=i?.o||'';$('editor').showModal()}$('addItem').onclick=()=>openEditor(null);$('cancelEdit').onclick=()=>$('editor').close();$('editForm').onsubmit=e=>{e.preventDefault();let u;try{u=new URL($('editUrl').value.trim());if(!['http:','https:'].includes(u.protocol))throw 0}catch{return toast('الرابط غير صحيح')}const data={u:u.href,n:$('editName').value.trim(),k:$('editKind').value,e:$('editEp').value,t:editing?.u===u.href?(editing.t||0):0,o:$('editNote').value.trim()};if(editing)Object.assign(editing,data);else{const old=items.find(x=>x.u===data.u);if(old)Object.assign(old,data);else items.unshift(data)}save();render();$('editor').close();toast('تم حفظ العمل')};
+function setZoom(z){zoom=Math.max(.5,Math.min(2.5,z));const el=$('screen').firstElementChild;if(el)el.style.transform='scale('+zoom+')'}$('zoomIn').onclick=()=>setZoom(zoom+.2);$('zoomOut').onclick=()=>setZoom(zoom-.2);function seek(n){const v=video();if(v)v.currentTime=Math.max(0,Math.min(v.duration||Infinity,v.currentTime+n));else say('التقديم يعمل مع الفيديو المباشر فقط.')}$('back').onclick=()=>seek(-10);$('forward').onclick=()=>seek(10);$('speed').onclick=()=>{const v=video();if(!v)return say('السرعة تعمل مع الفيديو المباشر فقط.');rate=rate>=2?1:Math.round((rate+.25)*100)/100;v.playbackRate=rate;$('speed').textContent='السرعة '+rate+'×'};$('fit').onclick=()=>{const v=video();if(v)v.style.objectFit=v.style.objectFit==='cover'?'contain':'cover'};$('loop').onclick=()=>{const v=video();if(v){v.loop=!v.loop;$('loop').textContent='↻ تكرار: '+(v.loop?'نعم':'لا')}};$('playPause').onclick=()=>{const v=video();if(v)v.paused?v.play():v.pause()};$('progress').oninput=()=>{const v=video();if(v&&isFinite(v.duration))v.currentTime=$('progress').value/1000*v.duration};setInterval(()=>{const v=video();$('seekbar').classList.toggle('hidden',!v);if(v){$('playPause').textContent=v.paused?'▶':'Ⅱ';if(v.duration&&isFinite(v.duration)){$('progress').value=v.currentTime/v.duration*1000;$('time').textContent=clock(v.currentTime)+' / '+clock(v.duration)}}},500);$('full').onclick=async()=>{try{await $('screen').requestFullscreen?.()}catch{}$('playerBadge').textContent='ملء الشاشة'};$('exitFull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();$('playerBadge').textContent='قيد التشغيل'};$('pip').onclick=async()=>{const v=video();if(!v)return say('النافذة العائمة متاحة للفيديو المباشر فقط.');try{document.pictureInPictureElement?await document.exitPictureInPicture():await v.requestPictureInPicture()}catch{say('هذه الميزة غير مدعومة في هذا المتصفح.')}};$('download').onclick=()=>{if(!/\.(mp4|webm|m4v|ogg)(\?|#|$)/i.test(current))return say('التنزيل متاح للروابط المباشرة فقط.');const a=document.createElement('a');a.href=current;a.download='';a.target='_blank';a.rel='noopener';a.click();say('قد يفتح الفيديو في المتصفح بدلاً من تنزيله.')};$('rotate').onclick=async()=>{try{if(!document.fullscreenElement)await $('screen').requestFullscreen();await screen.orientation.lock(screen.orientation.type.startsWith('portrait')?'landscape':'portrait')}catch{say('فعّل التدوير التلقائي في هاتفك.')}};$('pick').onclick=()=>$('localVideo').click();$('localVideo').onchange=()=>{const f=$('localVideo').files[0];if(!f)return;if(hls){hls.destroy();hls=null}if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(f);current='';const v=document.createElement('video');v.src=blobUrl;v.controls=true;v.autoplay=true;v.playsInline=true;v.onerror=()=>say('صيغة الملف غير مدعومة.');$('screen').classList.remove('site');$('screen').replaceChildren(v);$('now').textContent=f.name;$('url').value='';$('seekbar').classList.remove('hidden');say('تم فتح الفيديو المحلي.');};$('screen').addEventListener('dblclick',e=>{const v=video();if(!v)return;const r=$('screen').getBoundingClientRect();v.currentTime+=e.clientX>r.left+r.width/2?10:-10});
+function exportData(){const data={app:'masalsalati',version:2,exportedAt:new Date().toISOString(),items};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download='masalsalati-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('تم إنشاء النسخة الاحتياطية')}$('export').onclick=exportData;$('import').onclick=()=>$('importFile').click();$('importFile').onchange=async()=>{const f=$('importFile').files[0];if(!f)return;try{const raw=JSON.parse(await f.text());const data=Array.isArray(raw)?raw:raw.items;if(!Array.isArray(data))throw 0;const clean=data.filter(x=>x&&typeof x.u==='string'&&/^https?:\/\//i.test(x.u)).map(x=>({u:x.u,n:String(x.n||''),k:x.k==='m'?'m':'s',e:String(x.e||''),t:Math.max(0,Number(x.t)||0),o:String(x.o||'')}));if(!confirm('سيتم دمج '+clean.length+' عنصر مع المكتبة الحالية دون حذف العناصر الموجودة. متابعة؟'))return;const map=new Map(items.map(x=>[x.u,x]));clean.forEach(x=>{if(!map.has(x.u))map.set(x.u,x);else if(!map.get(x.u).t&&x.t)map.get(x.u).t=x.t});items=[...map.values()].slice(0,1000);save();render();toast('تم استيراد البيانات ودمجها بنجاح')}catch{toast('ملف النسخة غير صالح أو غير مدعوم')}finally{$('importFile').value=''}};
+// Local device lock: password reset is deliberately independent from user data.
+const enc=new TextEncoder();async function hashPass(p,salt){const data=await crypto.subtle.digest('SHA-256',enc.encode(salt+':'+p));return Array.from(new Uint8Array(data)).map(x=>x.toString(16).padStart(2,'0')).join('')}async function setupLock(){let record=localStorage.getItem(PASS);if(!record){const old=localStorage.getItem(OLDPASS);if(old){$('lockHint').textContent='أدخل رمزك السابق للمتابعة ثم يمكنك تغييره.'}else $('lockHint').textContent='أنشئ رمز دخول من 4 خانات أو أكثر';}else $('lockHint').textContent='أدخل رمز الدخول للمتابعة'}$('lockForm').onsubmit=async e=>{e.preventDefault();const p=$('lockPass').value;let rec=localStorage.getItem(PASS);if(rec){try{const r=JSON.parse(rec);if(await hashPass(p,r.s)!==r.h)throw 0}catch{$('lockError').textContent='رمز الدخول غير صحيح';return}}else{const old=localStorage.getItem(OLDPASS);if(old){const legacy=(t)=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.codePointAt(0),16777619);return String(h>>>0)};if(legacy(p)!==old){$('lockError').textContent='أدخل الرمز السابق الصحيح';return}}else if(p.length<4){$('lockError').textContent='الرمز يجب أن يتكون من 4 خانات على الأقل';return}const salt=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36);localStorage.setItem(PASS,JSON.stringify({s:salt,h:await hashPass(p,salt)}));localStorage.removeItem(OLDPASS)}$('lockscreen').classList.add('hidden');$('lockPass').value='';$('lockError').textContent=''};$('resetLock').onclick=async()=>{if(!confirm('إعادة ضبط رمز الدخول؟ لن تُحذف مكتبتك أو سجل المشاهدة.'))return;localStorage.removeItem(PASS);localStorage.removeItem(OLDPASS);$('lockHint').textContent='أنشئ رمز دخول جديداً من 4 خانات أو أكثر';$('lockError').textContent='تمت إزالة قفل الجهاز. أدخل رمزاً جديداً.'};$('changePass').onclick=()=>{const p=prompt('أدخل رمز الدخول الجديد (4 خانات على الأقل):');if(p===null)return;if(p.length<4)return toast('الرمز قصير جداً');const salt=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36);hashPass(p,salt).then(h=>{localStorage.setItem(PASS,JSON.stringify({s:salt,h}));toast('تم تغيير رمز الدخول')})};
+// Firebase Google sign-in and room playback sync.
+let auth=null,db=null;if(window.firebase){try{if(!firebase.apps.length)firebase.initializeApp(FIREBASE);auth=firebase.auth();db=firebase.database();auth.onAuthStateChanged(u=>{$('logoutBtn').classList.toggle('hidden',!u);$('googleBtn').classList.toggle('hidden',!!u);$('authState').textContent=u?'تم تسجيل الدخول: '+(u.displayName||u.email||'حساب Google'):'لم يتم تسجيل الدخول. يلزم حساب Google للغرف المشتركة.';if(!u)leaveRoom()});$('googleBtn').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>toast('تعذّر تسجيل الدخول: '+e.code));$('logoutBtn').onclick=()=>auth.signOut();db.ref('.info/serverTimeOffset').on('value',s=>offset=s.val()||0)}catch(e){$('authState').textContent='تعذّر تهيئة Firebase. راجع إعدادات المشروع.'}}
+function leaveRoom(){if(roomRef){roomRef.off();roomRef=null}$('roomState').textContent='غير متصل'}function roomCode(){return $('roomCode').value.trim().toUpperCase()}function joinRoom(code){if(!auth||!auth.currentUser||!db)return roomSay('سجّل الدخول بحساب Google أولاً.','bad');if(!/^[A-Z0-9]{6}$/.test(code))return roomSay('رمز الغرفة يجب أن يتكون من 6 أحرف أو أرقام.','bad');leaveRoom();roomRef=db.ref('rooms/'+code);$('roomCode').value=code;$('roomState').textContent='متصل: '+code;roomSay('تم الاتصال بالغرفة.');roomRef.on('value',s=>applyRoomState(s.val()),e=>roomSay('تعذّر قراءة الغرفة: '+e.message,'bad'))}function sendRoomState(){if(!roomRef||Date.now()<quietUntil||!current)return;const v=video();roomRef.set({url:current,playing:v?!v.paused:false,time:v?v.currentTime:0,at:firebase.database.ServerValue.TIMESTAMP,by:clientId}).catch(()=>roomSay('تعذّرت مزامنة المشاهدة.','bad'))}function applyRoomState(d){if(!d||d.by===clientId||typeof d.url!=='string'||!/^https?:\/\//i.test(d.url))return;quietUntil=Date.now()+1400;if(d.url!==current)play(d.url);const v=video();if(!v)return;const sync=()=>{quietUntil=Date.now()+1400;const t=(Number(d.time)||0)+(d.playing?Math.max(0,Date.now()+offset-(Number(d.at)||Date.now()))/1000:0);if(Math.abs(v.currentTime-t)>1.2)v.currentTime=t;if(d.playing)v.play().catch(()=>roomSay('اضغط تشغيل لتفعيل المزامنة.'));else v.pause()};if(v.readyState>=1)sync();else v.addEventListener('loadedmetadata',sync,{once:true})}$('joinRoom').onclick=()=>joinRoom(roomCode());$('createRoom').onclick=()=>{if(!auth?.currentUser)return roomSay('سجّل الدخول بحساب Google أولاً.','bad');const code=Math.random().toString(36).slice(2,8).toUpperCase();joinRoom(code);setTimeout(sendRoomState,250)};['play','pause','seeked'].forEach(n=>$('screen').addEventListener(n,sendRoomState,true));
+$('themeBtn').onclick=()=>{const light=document.body.dataset.theme!=='light';if(light){document.body.dataset.theme='light';document.documentElement.style.colorScheme='light';document.documentElement.style.setProperty('--bg','#eef1f8');document.documentElement.style.setProperty('--panel','#fff');document.documentElement.style.setProperty('--panel2','#e9edf6');document.documentElement.style.setProperty('--line','#d4dbea');document.documentElement.style.setProperty('--text','#1b2438');document.documentElement.style.setProperty('--muted','#66728e');document.documentElement.style.setProperty('--shadow','0 18px 55px #1a25401a');$('themeBtn').textContent='☾ المظهر'}else{document.body.dataset.theme='dark';document.documentElement.style.colorScheme='dark';[['--bg','#0c1020'],['--panel','#151b30'],['--panel2','#1c2540'],['--line','#2a3555'],['--text','#f5f7ff'],['--muted','#9da9c7'],['--shadow','0 18px 55px #0005']].forEach(([k,v])=>document.documentElement.style.setProperty(k,v));$('themeBtn').textContent='☀ المظهر'}localStorage.setItem(THEME,document.body.dataset.theme)};if(localStorage.getItem(THEME)==='light')$('themeBtn').click();load();setupLock();
+})();
+</script></body></html>
