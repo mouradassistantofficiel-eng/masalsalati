@@ -307,7 +307,15 @@ $('screen').addEventListener('dblclick',e=>{
   v.currentTime+=e.clientX>r.left+r.width/2?10:-10;
 });
 // ضع هنا إعدادات مشروع Firebase مكان null
-const FIREBASE=null;
+const FIREBASE={
+  apiKey:"AIzaSyA554xb9R93xUYWLUZnyq0ynZC_GFrcrAQ",
+  authDomain:"masalsalati.firebaseapp.com",
+  databaseURL:"https://masalsalati-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"masalsalati",
+  storageBucket:"masalsalati.firebasestorage.app",
+  messagingSenderId:"208310042451",
+  appId:"1:208310042451:web:c048ebcef34cfae4ab6ba6"
+};
 let ref,offset=0,quiet=0,me=Math.random().toString(36).slice(2);
 const rs=t=>$('rs').textContent=t;
 function send(){
