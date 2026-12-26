@@ -14,510 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<div id="lockscreen" class="lockscreen">
-  <div class="lockbox">
-    <div class="logo">▶</div>
-    <h1 style="margin:0">مسلسلاتي</h1>
-    <p class="muted" id="lockHint">أنشئ رمز دخول محلياً</p>
-    <form id="lockForm" style="display:grid;gap:10px;margin-top:16px">
-      <input class="field ltr" id="lockPass" type="password" minlength="4" placeholder="رمز الدخول" autocomplete="current-password" required>
-      <button class="btn">دخول</button>
-    </form>
-    <button class="btn secondary small" id="resetLock" style="margin-top:10px">إعادة ضبط رمز الدخول</button>
-    <p class="muted" style="font-size:.78rem;margin:12px 0 0">إعادة ضبط الرمز لا تحذف مكتبتك.</p>
-    <p id="lockError" class="status bad"></p>
-  </div>
-</div>
-
-<div class="shell" id="app">
-<header class="top">
-  <div class="brand">
-    <div class="logo">▶</div>
-    <div>
-      <h1>مسلسلاتي <span style="color:var(--accent);font-size:.85em">V6.3</span></h1>
-      <p>مكتبتك السينمائية</p>
-    </div>
-  </div>
-  <div class="actions">
-    <button class="notif-btn" id="notifBtn" title="الإشعارات">🔔<span class="nbadge hidden" id="notifBadge">0</span></button>
-    <button class="profile-btn" id="profileBtn" style="display:none">
-      <span class="pavatar" id="pBtnAvatar">؟</span>
-      <b id="pBtnName">ضيف</b>
-    </button>
-    <button class="btn secondary" id="themeBtn">☀ المظهر</button>
-    <button class="btn secondary" id="googleBtn">حساب Google</button>
-    <button class="btn secondary hidden" id="logoutBtn">خروج</button>
-  </div>
-</header>
-
-<div class="views">
-
-<!-- الرئيسية -->
-<div class="view" id="v-home">
-  <section class="hero" id="hero">
-    <small id="greet"></small>
-    <h2 id="heroTitle"></h2>
-    <p id="heroSub"></p>
-    <button class="btn" id="heroBtn"></button>
-  </section>
-  <button class="roombanner hidden" id="roomBanner">👥 أنت في الغرفة <b id="rbCode"></b> — ادخل للدردشة والصوت ‹</button>
-  <section class="panel">
-    <div class="section-head"><h2>تشغيل سريع</h2></div>
-    <form id="homeForm" class="playform" style="margin:0">
-      <input class="field ltr" id="homeUrl" inputmode="url" placeholder="https:// الصق رابط الفيديو">
-      <button class="btn">تشغيل</button>
-    </form>
-  </section>
-  <section class="panel">
-    <div class="quick">
-      <button id="qAdd"><i>＋</i>إضافة عمل</button>
-      <button id="qPaste"><i>📋</i>لصق وتشغيل</button>
-      <button id="qCreate"><i>🎬</i>غرفة جديدة</button>
-      <button id="qJoin"><i>🔑</i>انضمام</button>
-    </div>
-  </section>
-  <section class="panel">
-    <div class="section-head"><h2>مكتبتي في أرقام</h2></div>
-    <div class="stats">
-      <div class="stat"><b id="totalCount">0</b><span>إجمالي</span></div>
-      <div class="stat"><b id="seriesCount">0</b><span>مسلسلات</span></div>
-      <div class="stat"><b id="movieCount">0</b><span>أفلام</span></div>
-    </div>
-  </section>
-  <section class="panel hidden" id="favWrap">
-    <div class="section-head"><h2>⭐ المفضلة</h2></div>
-    <div class="hscroll" id="favs"></div>
-  </section>
-  <section class="panel" id="recentWrap">
-    <div class="section-head"><h2>أُضيف مؤخراً</h2><button class="btn secondary small" id="allLib">عرض الكل ‹</button></div>
-    <div class="hscroll" id="recent"></div>
-  </section>
-</div>
-
-<!-- المشغل -->
-<div class="view" id="v-player">
-  <button class="roombanner hidden" id="roomMini">👥 غرفة <b id="miniCode"></b> · 💬 <b id="miniUnread"></b> ‹</button>
-  <section class="panel player-panel">
-    <div class="section-head"><h2>مشغل الفيديو</h2><span class="muted" id="playerBadge">جاهز</span></div>
-    <div id="screen" class="screen">
-      <div class="placeholder"><div class="playicon">▷</div><b>أهلاً بك</b><p>أدخل رابط الحلقة</p></div>
-    </div>
-    <div class="player-title">
-      <strong id="now">لا يوجد محتوى</strong>
-      <button class="btn secondary small" id="exitFull">إغلاق ملء الشاشة</button>
-    </div>
-    <div class="seekbar hidden" id="seekbar">
-      <button class="tool" id="playPause">▶</button>
-      <input type="range" id="progress" min="0" max="1000" value="0">
-      <span class="time" id="time">00:00 / 00:00</span>
-    </div>
-    <div class="player-tools">
-      <button class="tool" id="full">⛶ ملء الشاشة</button>
-      <button class="tool" id="pip">▣ نافذة عائمة</button>
-      <button class="tool" id="download">↓ تنزيل</button>
-      <button class="tool" id="fit">▣ ملء الإطار</button>
-      <button class="tool" id="loop">↻ تكرار: لا</button>
-      <button class="tool" id="pick">▤ فيديو الهاتف</button>
-      <button class="tool" id="rotate">⟳ تدوير</button>
-      <button class="tool" id="zoomIn">＋ تكبير</button>
-      <button class="tool" id="zoomOut">－ تصغير</button>
-      <button class="tool" id="back">−10 ث</button>
-      <button class="tool" id="forward">＋10 ث</button>
-      <button class="tool" id="autoNext">⏭ التالي: نعم</button>
-      <button class="tool" id="speed">السرعة 1×</button>
-      <input id="localVideo" type="file" accept="video/*" hidden>
-    </div>
-    <form id="playForm" class="playform">
-      <input class="field ltr" id="url" inputmode="url" placeholder="https:// رابط الفيديو">
-      <button class="btn">تشغيل</button>
-    </form>
-    <div class="metaform">
-      <select class="field" id="kind"><option value="s">مسلسل</option><option value="m">فيلم</option></select>
-      <input class="field" id="name" placeholder="اسم العمل">
-      <input class="field" id="ep" type="number" min="1" placeholder="الحلقة">
-    </div>
-    <div class="row" style="margin-top:9px">
-      <button class="btn secondary small" id="paste">لصق</button>
-      <button class="btn secondary small" id="next">الحلقة التالية</button>
-      <button class="btn secondary small" id="saveCurrent">حفظ</button>
-      <button class="btn secondary small" id="favCurrent">⭐ مفضلة</button>
-    </div>
-    <p id="message" class="status" role="status"></p>
-  </section>
-</div>
-
-<!-- المكتبة -->
-<div class="view" id="v-library">
-  <section class="panel">
-    <div class="library-head">
-      <div><h2 style="margin:0">مكتبتي</h2><small class="muted">أعمالك المحفوظة</small></div>
-      <button class="btn small" id="addItem">＋ إضافة</button>
-    </div>
-    <input class="field" id="search" placeholder="⌕ ابحث..." style="direction:rtl">
-    <div class="filters">
-      <button class="chip active" data-filter="">الكل</button>
-      <button class="chip" data-filter="s">مسلسلات</button>
-      <button class="chip" data-filter="m">أفلام</button>
-      <button class="chip" data-filter="f">⭐ مفضلة</button>
-    </div>
-    <div class="filters">
-      <button class="chip active" data-sf="">الكل</button>
-      <button class="chip" data-sf="w">أشاهده</button>
-      <button class="chip" data-sf="p">أريد مشاهدته</button>
-      <button class="chip" data-sf="d">أكملته</button>
-    </div>
-    <select class="field" id="sortSel" style="margin-bottom:10px">
-      <option value="add">الأحدث نشاطاً</option>
-      <option value="watch">آخر مشاهدة</option>
-      <option value="name">الاسم</option>
-      <option value="rate">التقييم</option>
-    </select>
-    <div id="list" class="list"></div>
-  </section>
-</div>
-
-<!-- الغرف -->
-<div class="view" id="v-rooms">
-  <section class="panel hidden" id="roomPanel">
-    <div class="section-head">
-      <div>
-        <h2 style="margin:0">غرفة <span class="code" id="rpCode"></span></h2>
-        <small class="muted" id="rpCount">0 متصل</small>
-      </div>
-      <div class="row">
-        <button class="btn small" id="goWatch">▶ المشاهدة</button>
-        <button class="btn secondary small" id="inviteBtn">📞 دعوة</button>
-        <button class="btn secondary small" id="copyCode">مشاركة</button>
-        <button class="btn danger small" id="leaveBtn">مغادرة</button>
-      </div>
-    </div>
-    <div class="row hidden" id="hostBar" style="margin-bottom:10px">
-      <button class="btn secondary small" id="lockBtn"></button>
-      <button class="btn secondary small" id="ctrlBtn"></button>
-      <small class="muted">👑 أنت المضيف</small>
-    </div>
-    <div class="voicebar">
-      <button class="btn" id="voiceJoin">🎙 صوت</button>
-      <button class="btn" id="videoJoin">📹 فيديو</button>
-      <button class="btn live hidden" id="micToggle">🎙 المكرفون</button>
-      <button class="btn live hidden" id="camToggle">📹 الكاميرا</button>
-      <button class="btn danger hidden" id="voiceLeave">إنهاء</button>
-    </div>
-    <div class="vgrid hidden" id="videoGrid"></div>
-    <div class="members" id="members"></div>
-    <div class="chat" id="chatLog" aria-live="polite"></div>
-    <div class="emojis" id="emojis">
-      <button type="button">😂</button>
-      <button type="button">❤️</button>
-      <button type="button">👍</button>
-      <button type="button">🔥</button>
-      <button type="button">😮</button>
-      <button type="button">👏</button>
-    </div>
-    <form class="chatform" id="chatForm">
-      <input class="field" id="chatInput" maxlength="400" placeholder="اكتب رسالة…" autocomplete="off">
-      <button class="btn">إرسال</button>
-    </form>
-    <p class="status" id="voiceStatus" role="status"></p>
-    <div id="voiceAudio" hidden></div>
-  </section>
-  <section class="panel">
-    <div class="section-head"><h2>مشاهدة جماعية</h2><span>👥</span></div>
-    <p class="muted" style="margin:0 0 12px">أنشئ غرفة وشارك الرمز مع أصدقائك.</p>
-    <div class="roomcode">
-      <input class="field ltr" id="roomCode" maxlength="6" placeholder="ABC123">
-      <button class="btn" id="joinRoom">انضمام</button>
-    </div>
-    <button class="btn secondary" id="createRoom" style="width:100%;margin-top:8px">＋ إنشاء غرفة</button>
-    <div class="divider"></div>
-    <div class="row" style="justify-content:space-between">
-      <span class="muted">حالة الغرفة</span>
-      <b id="roomState">غير متصل</b>
-    </div>
-    <p class="status" id="roomStatus"></p>
-  </section>
-</div>
-
-<!-- الملف الشخصي (احترافي) -->
-<div class="view" id="v-profile">
-  <section class="panel" style="padding:0;overflow:hidden">
-    <div class="profile-hero">
-      <div class="profile-cover" id="profileCover"></div>
-      <button class="cover-edit-btn" id="coverEditBtn">🖼 تغيير الغلاف</button>
-      <div class="profile-body">
-        <div class="profile-avatar-wrap">
-          <div class="profile-avatar-big" id="profileAvatarBig">
-            <span id="paLetter">؟</span>
-            <img id="paImg" style="display:none" alt="">
-            <span class="online-ring" id="paOnline"></span>
-            <span class="avatar-cam" id="avatarCamBtn">📷</span>
-          </div>
-          <div class="profile-titles">
-            <h1 id="profileName">مستخدم</h1>
-            <div class="profile-handle" id="profileHandle">@—</div>
-            <div class="profile-status-row">
-              <span class="status-pill offline" id="profileStatusPill">⚪ غير متصل</span>
-              <span class="muted" id="profileLastSeen">—</span>
-            </div>
-          </div>
-        </div>
-        <p class="pc-bio" id="profileBio" style="margin:8px 0"></p>
-        <div class="profile-meta" id="profileMeta"></div>
-        <div class="badges-row" id="profileBadges"></div>
-        <div class="stats-grid" id="profileStats"></div>
-        <div class="row" style="margin-top:8px">
-          <button class="btn secondary small" id="editProfileBtn">✏️ تعديل</button>
-          <button class="btn secondary small" id="shareProfileBtn">🔗 مشاركة</button>
-          <button class="btn secondary small" id="viewPublicBtn">👁 معاينة</button>
-          <button class="btn secondary small" id="reportSelf">🚨 بلاغ</button>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="panel">
-    <div class="ptabs pro" id="profileTabs">
-      <button data-pt="library" class="active">📚 المكتبة</button>
-      <button data-pt="friends">👥 الأصدقاء</button>
-      <button data-pt="requests">📨 الطلبات <span id="reqBadge" class="badge hidden">0</span></button>
-      <button data-pt="activity">🕒 النشاط</button>
-      <button data-pt="rooms">🎬 الغرف</button>
-      <button data-pt="settings">⚙ الخصوصية</button>
-    </div>
-    <div id="profileContent"></div>
-  </section>
-</div>
-
-<!-- الإدارة -->
-<div class="view" id="v-admin">
-  <section class="panel">
-    <div class="section-head">
-      <div><h2 style="margin:0">🛡️ لوحة الإدارة</h2><small class="muted">إدارة شاملة</small></div>
-      <div class="row">
-        <span class="appid-chip" id="appIdChip">APP-ID</span>
-        <button class="btn secondary small" id="copyAppId">نسخ</button>
-      </div>
-    </div>
-    <div class="admin-grid">
-      <div class="row" style="gap:10px">
-        <div class="admin-stat" style="flex:1"><b id="adUsers">0</b><span>مستخدم</span></div>
-        <div class="admin-stat" style="flex:1"><b id="adOnline">0</b><span>متصل</span></div>
-        <div class="admin-stat" style="flex:1"><b id="adRooms">0</b><span>غرفة</span></div>
-        <div class="admin-stat" style="flex:1"><b id="adBanned">0</b><span>محظور</span></div>
-      </div>
-    </div>
-  </section>
-  <section class="panel">
-    <div class="ptabs" id="adminTabs">
-      <button data-at="users" class="active">👥 المستخدمون</button>
-      <button data-at="rooms">🎬 الغرف</button>
-      <button data-at="reports">🚨 البلاغات <span id="reportsBadge" class="badge-count hidden">0</span></button>
-      <button data-at="notifications">📢 التنبيهات</button>
-      <button data-at="audit">📋 التدقيق</button>
-      <button data-at="settings">⚙ الإعدادات</button>
-    </div>
-    <div id="adminContent"></div>
-  </section>
-</div>
-
-<!-- الإعدادات -->
-<div class="view" id="v-settings">
-  <section class="panel">
-    <div class="section-head"><h2>البيانات</h2><span>💾</span></div>
-    <div class="row">
-      <button class="btn" id="export">⬇ نسخة احتياطية</button>
-      <button class="btn secondary" id="import">⬆ استرجاع</button>
-      <input type="file" id="importFile" accept=".json,application/json" hidden>
-    </div>
-    <div class="divider"></div>
-    <div class="row" style="justify-content:space-between">
-      <span class="muted">آخر حفظ</span>
-      <b id="savedAt">—</b>
-    </div>
-  </section>
-  <section class="panel">
-    <div class="section-head"><h2>الغرف والصوت</h2><span>👥</span></div>
-    <label class="row" style="gap:8px;cursor:pointer">
-      <input type="checkbox" id="leaveOnHideChk">
-      <span>مغادرة الغرفة عند الخروج من التطبيق</span>
-    </label>
-  </section>
-  <section class="panel">
-    <div class="section-head"><h2>الحساب</h2><span>🔐</span></div>
-    <p class="muted" id="authState">سجّل الدخول بحساب Google.</p>
-    <button class="btn secondary" id="changePass" style="width:100%">تغيير رمز الدخول</button>
-  </section>
-</div>
-
-</div>
-<div class="footer">مسلسلاتي V6.3 · منصة المشاهدة الاجتماعية</div>
-</div>
-
-<nav class="nav" aria-label="التنقل">
-  <button data-v="home" class="active"><i>🏠</i>الرئيسية</button>
-  <button data-v="player"><i>▶</i>المشاهدة</button>
-  <button data-v="library"><i>📚</i>مكتبتي</button>
-  <button data-v="rooms"><i>👥</i>الغرف<span class="badge hidden" id="navBadge">0</span></button>
-  <button data-v="profile"><i>👤</i>الملف<span class="notif-dot hidden" id="friendReqDot"></span></button>
-  <button data-v="admin" id="navAdmin" class="hidden"><i>🛡️</i>الإدارة<span class="badge hidden" id="adminBadge">0</span></button>
-  <button data-v="settings"><i>⚙</i>الإعدادات</button>
-</nav>
-
-<!-- النوافذ -->
-<dialog class="modal" id="editor">
-  <form id="editForm">
-    <h3 id="editTitle">إضافة عمل</h3>
-    <input class="field" id="editName" placeholder="اسم العمل" required>
-    <select class="field" id="editKind"><option value="s">مسلسل</option><option value="m">فيلم</option></select>
-    <input class="field" id="editEp" type="number" min="1" placeholder="الحلقة">
-    <input class="field ltr" id="editUrl" placeholder="رابط https://" required>
-    <select class="field" id="editStatus">
-      <option value="">بدون حالة</option>
-      <option value="w">أشاهده</option>
-      <option value="p">أريد مشاهدته</option>
-      <option value="d">أكملته</option>
-    </select>
-    <input class="field ltr" id="editCover" placeholder="رابط الغلاف (اختياري)">
-    <div class="row">
-      <button type="button" class="btn secondary small" id="editPickCover">🖼 صورة</button>
-      <select class="field" id="editRate" style="width:auto">
-        <option value="0">بدون تقييم</option>
-        <option value="1">★</option><option value="2">★★</option><option value="3">★★★</option>
-        <option value="4">★★★★</option><option value="5">★★★★★</option>
-      </select>
-      <label class="row" style="gap:6px"><input type="checkbox" id="editFav"> ⭐ مفضلة</label>
-    </div>
-    <input id="coverFile" type="file" accept="image/*" hidden>
-    <textarea class="field" id="editNote" rows="2" placeholder="ملاحظة"></textarea>
-    <div class="modal-actions">
-      <button class="btn">حفظ</button>
-      <button class="btn secondary" type="button" id="cancelEdit">إلغاء</button>
-    </div>
-  </form>
-</dialog>
-
-<dialog class="modal" id="inviteDlg">
-  <form id="inviteForm" style="display:grid;gap:9px">
-    <h3>دعوة صديق</h3>
-    <p class="muted" style="font-size:.85rem">رمز الغرفة: <b id="invCode"></b></p>
-    <div class="row" style="flex-wrap:nowrap">
-      <input class="field ltr" id="invCC" value="+213" style="width:90px" inputmode="tel">
-      <input class="field ltr" id="invNum" inputmode="tel" placeholder="رقم الهاتف">
-    </div>
-    <div class="row">
-      <button type="button" class="btn" id="invWA">واتساب</button>
-      <button type="button" class="btn secondary" id="invSMS">SMS</button>
-      <button type="button" class="btn secondary" id="invTel">📞 اتصال</button>
-    </div>
-    <div class="modal-actions">
-      <button type="button" class="btn secondary" id="invClose">إغلاق</button>
-    </div>
-  </form>
-</dialog>
-
-<dialog class="modal" id="profileEditDlg">
-  <form id="profileEditForm">
-    <h3>✏️ تعديل الملف</h3>
-    <div class="modal-body">
-      <div>
-        <label class="muted" style="font-size:.85rem">الغلاف</label>
-        <div class="cover-presets" id="coverPresets"></div>
-        <div class="row" style="margin-top:8px">
-          <button type="button" class="btn secondary small" id="pickCoverFile">🖼 رفع غلاف</button>
-          <input type="file" id="coverFile" accept="image/*" hidden>
-        </div>
-      </div>
-      <div style="text-align:center">
-        <div class="pc-avatar" id="peAvatar">
-          <img id="peAvatarImg" style="display:none">
-          <span id="peAvatarLetter">؟</span>
-          <label class="edit-badge" for="peFile">📷</label>
-        </div>
-        <input type="file" id="peFile" accept="image/*" hidden>
-        <button type="button" class="btn secondary small" id="peRemovePhoto" style="margin-top:8px">إزالة الصورة</button>
-      </div>
-      <div class="form-row-2">
-        <div>
-          <label class="muted" style="font-size:.85rem">الاسم</label>
-          <input class="field" id="peName" placeholder="اسمك" maxlength="24" required>
-        </div>
-        <div>
-          <label class="muted" style="font-size:.85rem">@username</label>
-          <input class="field ltr" id="peUsername" placeholder="username" maxlength="20" pattern="[a-z0-9_]+">
-          <div class="username-check" id="usernameCheck"></div>
-        </div>
-      </div>
-      <div>
-        <label class="muted" style="font-size:.85rem">نبذة</label>
-        <textarea class="field" id="peBio" placeholder="اكتب شيئاً عنك…" maxlength="200" rows="3"></textarea>
-        <div class="char-count" id="bioCount">0 / 200</div>
-      </div>
-      <div>
-        <label class="muted" style="font-size:.85rem">الحالة</label>
-        <select class="field" id="peStatus">
-          <option value="online">🟢 متصل</option>
-          <option value="busy">🔴 مشغول</option>
-          <option value="away">🟡 بعيد</option>
-          <option value="offline">⚪ مخفي</option>
-        </select>
-      </div>
-      <div>
-        <label class="muted" style="font-size:.85rem">لون الأفاتار</label>
-        <div id="peColors" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"></div>
-      </div>
-    </div>
-    <div class="modal-actions" style="margin-top:14px">
-      <button class="btn">حفظ</button>
-      <button class="btn secondary" type="button" id="peCancel">إلغاء</button>
-    </div>
-  </form>
-</dialog>
-
-<dialog class="modal" id="roleDlg">
-  <form id="roleForm">
-    <h3>تعيين دور</h3>
-    <p class="muted">المستخدم: <b id="roleUserName"></b> <span class="uid-chip" id="roleUserUid"></span></p>
-    <select class="field" id="roleSelect">
-      <option value="user">👤 مستخدم</option>
-      <option value="viewer">👁 مشاهد</option>
-      <option value="moderator">🎬 مشرف</option>
-      <option value="admin">👑 مسؤول</option>
-      <option value="banned">🚫 محظور</option>
-    </select>
-    <label class="row" style="gap:8px;margin-top:10px"><input type="checkbox" id="roleBanAll"> حظر من جميع الغرف</label>
-    <div class="modal-actions">
-      <button class="btn">حفظ</button>
-      <button class="btn secondary" type="button" id="roleCancel">إلغاء</button>
-    </div>
-  </form>
-</dialog>
-
-<div id="notifPanel" class="notif-panel hidden">
-  <h3>🔔 الإشعارات <button type="button" id="notifClose">✕</button></h3>
-  <div id="notifList"></div>
-</div>
-<div id="globalBanner" class="global-banner hidden"></div>
-<div id="banScreen" class="banscreen hidden">
-  <div class="banbox">
-    <h1>🚫 حسابك محظور</h1>
-    <p>تم حظر حسابك من استخدام التطبيق.</p>
-    <div class="ban-reason" id="banReason"></div>
-    <p class="muted">تواصل مع المسؤول.</p>
-    <button class="btn secondary" id="banSignOut">تسجيل الخروج</button>
-  </div>
-</div>
-<div id="toast" class="toast hidden"></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="app.js" defer></script>
-</body>
-</html>
+<style>
 :root{color-scheme:dark;--bg:#0c1020;--panel:#151b30;--panel2:#1c2540;--line:#2a3555;--text:#f5f7ff;--muted:#9da9c7;--accent:#e7b85c;--accent2:#ffda87;--good:#43c59e;--bad:#ff7185;--shadow:0 18px 55px #0005}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(1000px 520px at 80% -10%,#34305d 0%,transparent 65%),var(--bg);color:var(--text);font:500 15px/1.6 Tajawal,system-ui,sans-serif;min-height:100vh;padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
@@ -608,7 +105,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .avatar .crown{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:.85rem;z-index:3}
 .member.kickable{cursor:pointer}
 .chat{height:min(50vh,380px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:16px;background:linear-gradient(180deg,#0e1426,#0a1020);border:1px solid var(--line);scroll-behavior:smooth}
-.chat::-webkit-scrollbar{width:6px}.chat::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.chat::-webkit-scrollbar{width:6px}
+.chat::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
 .day-sep{align-self:center;font-size:.72rem;color:var(--muted);background:#ffffff0d;padding:3px 14px;border-radius:99px;margin:6px 0;font-weight:700}
 .msg{max-width:85%;padding:9px 13px;border-radius:18px 18px 18px 6px;background:var(--panel2);border:1px solid var(--line);align-self:flex-end;position:relative;transition:.15s}
 .msg.me{align-self:flex-start;border-radius:18px 18px 6px 18px;background:linear-gradient(135deg,#4a3b23,#3a2e1c);border-color:#9b793e}
@@ -761,7 +259,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .banscreen p{color:#ffdce2;margin:8px 0}
 .banscreen .ban-reason{background:#ffffff0d;padding:12px;border-radius:12px;margin:14px 0;font-size:.9rem;color:#ffb0bf}
 .banscreen button{margin-top:16px}
-/* V6.3: ملف شخصي احترافي */
 .profile-hero{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
 .profile-cover{height:180px;background-size:cover;background-position:center;position:relative}
 .profile-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0c1020cc)}
@@ -833,3 +330,792 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .privacy-row{display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff0c;margin-bottom:7px}
 .privacy-row label{font-size:.88rem;cursor:pointer;flex:1}
 .privacy-row input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+</style>
+</head>
+<body>
+
+<div id="lockscreen" class="lockscreen">
+  <div class="lockbox">
+    <div class="logo">▶</div>
+    <h1 style="margin:0">مسلسلاتي</h1>
+    <p class="muted" id="lockHint">أنشئ رمز دخول محلياً</p>
+    <form id="lockForm" style="display:grid;gap:10px;margin-top:16px">
+      <input class="field ltr" id="lockPass" type="password" minlength="4" placeholder="رمز الدخول" autocomplete="current-password" required>
+      <button class="btn">دخول</button>
+    </form>
+    <button class="btn secondary small" id="resetLock" style="margin-top:10px">إعادة ضبط رمز الدخول</button>
+    <p class="muted" style="font-size:.78rem;margin:12px 0 0">إعادة ضبط الرمز لا تحذف مكتبتك.</p>
+    <p id="lockError" class="status bad"></p>
+  </div>
+</div>
+
+<div class="shell" id="app">
+<header class="top">
+  <div class="brand">
+    <div class="logo">▶</div>
+    <div>
+      <h1>مسلسلاتي <span style="color:var(--accent);font-size:.85em">V6.3</span></h1>
+      <p>مكتبتك السينمائية</p>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="notif-btn" id="notifBtn" title="الإشعارات">🔔<span class="nbadge hidden" id="notifBadge">0</span></button>
+    <button class="profile-btn" id="profileBtn" style="display:none">
+      <span class="pavatar" id="pBtnAvatar">؟</span>
+      <b id="pBtnName">ضيف</b>
+    </button>
+    <button class="btn secondary" id="themeBtn">☀ المظهر</button>
+    <button class="btn secondary" id="googleBtn">حساب Google</button>
+    <button class="btn secondary hidden" id="logoutBtn">خروج</button>
+  </div>
+</header>
+
+<div class="views">
+
+<div class="view" id="v-home">
+  <section class="hero" id="hero">
+    <small id="greet"></small>
+    <h2 id="heroTitle"></h2>
+    <p id="heroSub"></p>
+    <button class="btn" id="heroBtn"></button>
+  </section>
+  <button class="roombanner hidden" id="roomBanner">👥 أنت في الغرفة <b id="rbCode"></b> — ادخل للدردشة والصوت ‹</button>
+  <section class="panel">
+    <div class="section-head"><h2>تشغيل سريع</h2></div>
+    <form id="homeForm" class="playform" style="margin:0">
+      <input class="field ltr" id="homeUrl" inputmode="url" placeholder="https:// الصق رابط الفيديو">
+      <button class="btn">تشغيل</button>
+    </form>
+  </section>
+  <section class="panel">
+    <div class="quick">
+      <button id="qAdd"><i>＋</i>إضافة عمل</button>
+      <button id="qPaste"><i>📋</i>لصق وتشغيل</button>
+      <button id="qCreate"><i>🎬</i>غرفة جديدة</button>
+      <button id="qJoin"><i>🔑</i>انضمام</button>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><h2>مكتبتي في أرقام</h2></div>
+    <div class="stats">
+      <div class="stat"><b id="totalCount">0</b><span>إجمالي</span></div>
+      <div class="stat"><b id="seriesCount">0</b><span>مسلسلات</span></div>
+      <div class="stat"><b id="movieCount">0</b><span>أفلام</span></div>
+    </div>
+  </section>
+  <section class="panel hidden" id="favWrap">
+    <div class="section-head"><h2>⭐ المفضلة</h2></div>
+    <div class="hscroll" id="favs"></div>
+  </section>
+  <section class="panel" id="recentWrap">
+    <div class="section-head"><h2>أُضيف مؤخراً</h2><button class="btn secondary small" id="allLib">عرض الكل ‹</button></div>
+    <div class="hscroll" id="recent"></div>
+  </section>
+</div>
+
+<div class="view" id="v-player">
+  <button class="roombanner hidden" id="roomMini">👥 غرفة <b id="miniCode"></b> · 💬 <b id="miniUnread"></b> ‹</button>
+  <section class="panel player-panel">
+    <div class="section-head"><h2>مشغل الفيديو</h2><span class="muted" id="playerBadge">جاهز</span></div>
+    <div id="screen" class="screen">
+      <div class="placeholder"><div class="playicon">▷</div><b>أهلاً بك</b><p>أدخل رابط الحلقة</p></div>
+    </div>
+    <div class="player-title">
+      <strong id="now">لا يوجد محتوى</strong>
+      <button class="btn secondary small" id="exitFull">إغلاق ملء الشاشة</button>
+    </div>
+    <div class="seekbar hidden" id="seekbar">
+      <button class="tool" id="playPause">▶</button>
+      <input type="range" id="progress" min="0" max="1000" value="0">
+      <span class="time" id="time">00:00 / 00:00</span>
+    </div>
+    <div class="player-tools">
+      <button class="tool" id="full">⛶ ملء الشاشة</button>
+      <button class="tool" id="pip">▣ نافذة عائمة</button>
+      <button class="tool" id="download">↓ تنزيل</button>
+      <button class="tool" id="fit">▣ ملء الإطار</button>
+      <button class="tool" id="loop">↻ تكرار: لا</button>
+      <button class="tool" id="pick">▤ فيديو الهاتف</button>
+      <button class="tool" id="rotate">⟳ تدوير</button>
+      <button class="tool" id="zoomIn">＋ تكبير</button>
+      <button class="tool" id="zoomOut">－ تصغير</button>
+      <button class="tool" id="back">−10 ث</button>
+      <button class="tool" id="forward">＋10 ث</button>
+      <button class="tool" id="autoNext">⏭ التالي: نعم</button>
+      <button class="tool" id="speed">السرعة 1×</button>
+      <input id="localVideo" type="file" accept="video/*" hidden>
+    </div>
+    <form id="playForm" class="playform">
+      <input class="field ltr" id="url" inputmode="url" placeholder="https:// رابط الفيديو">
+      <button class="btn">تشغيل</button>
+    </form>
+    <div class="metaform">
+      <select class="field" id="kind"><option value="s">مسلسل</option><option value="m">فيلم</option></select>
+      <input class="field" id="name" placeholder="اسم العمل">
+      <input class="field" id="ep" type="number" min="1" placeholder="الحلقة">
+    </div>
+    <div class="row" style="margin-top:9px">
+      <button class="btn secondary small" id="paste">لصق</button>
+      <button class="btn secondary small" id="next">الحلقة التالية</button>
+      <button class="btn secondary small" id="saveCurrent">حفظ</button>
+      <button class="btn secondary small" id="favCurrent">⭐ مفضلة</button>
+    </div>
+    <p id="message" class="status" role="status"></p>
+  </section>
+</div>
+
+<div class="view" id="v-library">
+  <section class="panel">
+    <div class="library-head">
+      <div><h2 style="margin:0">مكتبتي</h2><small class="muted">أعمالك المحفوظة</small></div>
+      <button class="btn small" id="addItem">＋ إضافة</button>
+    </div>
+    <input class="field" id="search" placeholder="⌕ ابحث..." style="direction:rtl">
+    <div class="filters">
+      <button class="chip active" data-filter="">الكل</button>
+      <button class="chip" data-filter="s">مسلسلات</button>
+      <button class="chip" data-filter="m">أفلام</button>
+      <button class="chip" data-filter="f">⭐ مفضلة</button>
+    </div>
+    <div class="filters">
+      <button class="chip active" data-sf="">الكل</button>
+      <button class="chip" data-sf="w">أشاهده</button>
+      <button class="chip" data-sf="p">أريد مشاهدته</button>
+      <button class="chip" data-sf="d">أكملته</button>
+    </div>
+    <select class="field" id="sortSel" style="margin-bottom:10px">
+      <option value="add">الأحدث نشاطاً</option>
+      <option value="watch">آخر مشاهدة</option>
+      <option value="name">الاسم</option>
+      <option value="rate">التقييم</option>
+    </select>
+    <div id="list" class="list"></div>
+  </section>
+</div>
+
+<div class="view" id="v-rooms">
+  <section class="panel hidden" id="roomPanel">
+    <div class="section-head">
+      <div>
+        <h2 style="margin:0">غرفة <span class="code" id="rpCode"></span></h2>
+        <small class="muted" id="rpCount">0 متصل</small>
+      </div>
+      <div class="row">
+        <button class="btn small" id="goWatch">▶ المشاهدة</button>
+        <button class="btn secondary small" id="inviteBtn">📞 دعوة</button>
+        <button class="btn secondary small" id="copyCode">مشاركة</button>
+        <button class="btn danger small" id="leaveBtn">مغادرة</button>
+      </div>
+    </div>
+    <div class="row hidden" id="hostBar" style="margin-bottom:10px">
+      <button class="btn secondary small" id="lockBtn"></button>
+      <button class="btn secondary small" id="ctrlBtn"></button>
+      <small class="muted">👑 أنت المضيف</small>
+    </div>
+    <div class="voicebar">
+      <button class="btn" id="voiceJoin">🎙 صوت</button>
+      <button class="btn" id="videoJoin">📹 فيديو</button>
+      <button class="btn live hidden" id="micToggle">🎙 المكرفون</button>
+      <button class="btn live hidden" id="camToggle">📹 الكاميرا</button>
+      <button class="btn danger hidden" id="voiceLeave">إنهاء</button>
+    </div>
+    <div class="vgrid hidden" id="videoGrid"></div>
+    <div class="members" id="members"></div>
+    <div class="chat" id="chatLog" aria-live="polite"></div>
+    <div class="emojis" id="emojis">
+      <button type="button">😂</button>
+      <button type="button">❤️</button>
+      <button type="button">👍</button>
+      <button type="button">🔥</button>
+      <button type="button">😮</button>
+      <button type="button">👏</button>
+    </div>
+    <form class="chatform" id="chatForm">
+      <input class="field" id="chatInput" maxlength="400" placeholder="اكتب رسالة…" autocomplete="off">
+      <button class="btn">إرسال</button>
+    </form>
+    <p class="status" id="voiceStatus" role="status"></p>
+    <div id="voiceAudio" hidden></div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><h2>مشاهدة جماعية</h2><span>👥</span></div>
+    <p class="muted" style="margin:0 0 12px">أنشئ غرفة وشارك الرمز مع أصدقائك.</p>
+    <div class="roomcode">
+      <input class="field ltr" id="roomCode" maxlength="6" placeholder="ABC123">
+      <button class="btn" id="joinRoom">انضمام</button>
+    </div>
+    <button class="btn secondary" id="createRoom" style="width:100%;margin-top:8px">＋ إنشاء غرفة</button>
+    <div class="divider"></div>
+    <div class="row" style="justify-content:space-between">
+      <span class="muted">حالة الغرفة</span>
+      <b id="roomState">غير متصل</b>
+    </div>
+    <p class="status" id="roomStatus"></p>
+  </section>
+</div>
+
+<div class="view" id="v-profile">
+  <section class="panel" style="padding:0;overflow:hidden">
+    <div class="profile-hero">
+      <div class="profile-cover" id="profileCover"></div>
+      <button class="cover-edit-btn" id="coverEditBtn">🖼 تغيير الغلاف</button>
+      <div class="profile-body">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar-big" id="profileAvatarBig">
+            <span id="paLetter">؟</span>
+            <img id="paImg" style="display:none" alt="">
+            <span class="online-ring" id="paOnline"></span>
+            <span class="avatar-cam" id="avatarCamBtn">📷</span>
+          </div>
+          <div class="profile-titles">
+            <h1 id="profileName">مستخدم</h1>
+            <div class="profile-handle" id="profileHandle">@—</div>
+            <div class="profile-status-row">
+              <span class="status-pill offline" id="profileStatusPill">⚪ غير متصل</span>
+              <span class="muted" id="profileLastSeen">—</span>
+            </div>
+          </div>
+        </div>
+        <p class="pc-bio" id="profileBio" style="margin:8px 0"></p>
+        <div class="profile-meta" id="profileMeta"></div>
+        <div class="badges-row" id="profileBadges"></div>
+        <div class="stats-grid" id="profileStats"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn secondary small" id="editProfileBtn">✏️ تعديل</button>
+          <button class="btn secondary small" id="shareProfileBtn">🔗 مشاركة</button>
+          <button class="btn secondary small" id="viewPublicBtn">👁 معاينة</button>
+          <button class="btn secondary small" id="reportSelf">🚨 بلاغ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="ptabs pro" id="profileTabs">
+      <button data-pt="library" class="active">📚 المكتبة</button>
+      <button data-pt="friends">👥 الأصدقاء</button>
+      <button data-pt="requests">📨 الطلبات <span id="reqBadge" class="badge hidden">0</span></button>
+      <button data-pt="activity">🕒 النشاط</button>
+      <button data-pt="rooms">🎬 الغرف</button>
+      <button data-pt="settings">⚙ الخصوصية</button>
+    </div>
+    <div id="profileContent"></div>
+  </section>
+</div>
+
+<div class="view" id="v-admin">
+  <section class="panel">
+    <div class="section-head">
+      <div><h2 style="margin:0">🛡️ لوحة الإدارة</h2><small class="muted">إدارة شاملة</small></div>
+      <div class="row">
+        <span class="appid-chip" id="appIdChip">APP-ID</span>
+        <button class="btn secondary small" id="copyAppId">نسخ</button>
+      </div>
+    </div>
+    <div class="admin-grid">
+      <div class="row" style="gap:10px">
+        <div class="admin-stat" style="flex:1"><b id="adUsers">0</b><span>مستخدم</span></div>
+        <div class="admin-stat" style="flex:1"><b id="adOnline">0</b><span>متصل</span></div>
+        <div class="admin-stat" style="flex:1"><b id="adRooms">0</b><span>غرفة</span></div>
+        <div class="admin-stat" style="flex:1"><b id="adBanned">0</b><span>محظور</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="ptabs" id="adminTabs">
+      <button data-at="users" class="active">👥 المستخدمون</button>
+      <button data-at="rooms">🎬 الغرف</button>
+      <button data-at="reports">🚨 البلاغات <span id="reportsBadge" class="badge-count hidden">0</span></button>
+      <button data-at="notifications">📢 التنبيهات</button>
+      <button data-at="audit">📋 التدقيق</button>
+      <button data-at="settings">⚙ الإعدادات</button>
+    </div>
+    <div id="adminContent"></div>
+  </section>
+</div>
+
+<div class="view" id="v-settings">
+  <section class="panel">
+    <div class="section-head"><h2>البيانات</h2><span>💾</span></div>
+    <div class="row">
+      <button class="btn" id="export">⬇ نسخة احتياطية</button>
+      <button class="btn secondary" id="import">⬆ استرجاع</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+    <div class="divider"></div>
+    <div class="row" style="justify-content:space-between">
+      <span class="muted">آخر حفظ</span>
+      <b id="savedAt">—</b>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="section-head"><h2>الغرف والصوت</h2><span>👥</span></div>
+    <label class="row" style="gap:8px;cursor:pointer">
+      <input type="checkbox" id="leaveOnHideChk">
+      <span>مغادرة الغرفة عند الخروج من التطبيق</span>
+    </label>
+  </section>
+  <section class="panel">
+    <div class="section-head"><h2>الحساب</h2><span>🔐</span></div>
+    <p class="muted" id="authState">سجّل الدخول بحساب Google.</p>
+    <button class="btn secondary" id="changePass" style="width:100%">تغيير رمز الدخول</button>
+  </section>
+</div>
+
+</div>
+<div class="footer">مسلسلاتي V6.3 · منصة المشاهدة الاجتماعية</div>
+</div>
+
+<nav class="nav" aria-label="التنقل">
+  <button data-v="home" class="active"><i>🏠</i>الرئيسية</button>
+  <button data-v="player"><i>▶</i>المشاهدة</button>
+  <button data-v="library"><i>📚</i>مكتبتي</button>
+  <button data-v="rooms"><i>👥</i>الغرف<span class="badge hidden" id="navBadge">0</span></button>
+  <button data-v="profile"><i>👤</i>الملف<span class="notif-dot hidden" id="friendReqDot"></span></button>
+  <button data-v="admin" id="navAdmin" class="hidden"><i>🛡️</i>الإدارة<span class="badge hidden" id="adminBadge">0</span></button>
+  <button data-v="settings"><i>⚙</i>الإعدادات</button>
+</nav>
+
+<dialog class="modal" id="editor">
+  <form id="editForm">
+    <h3 id="editTitle">إضافة عمل</h3>
+    <input class="field" id="editName" placeholder="اسم العمل" required>
+    <select class="field" id="editKind"><option value="s">مسلسل</option><option value="m">فيلم</option></select>
+    <input class="field" id="editEp" type="number" min="1" placeholder="الحلقة">
+    <input class="field ltr" id="editUrl" placeholder="رابط https://" required>
+    <select class="field" id="editStatus">
+      <option value="">بدون حالة</option>
+      <option value="w">أشاهده</option>
+      <option value="p">أريد مشاهدته</option>
+      <option value="d">أكملته</option>
+    </select>
+    <input class="field ltr" id="editCover" placeholder="رابط الغلاف (اختياري)">
+    <div class="row">
+      <button type="button" class="btn secondary small" id="editPickCover">🖼 صورة</button>
+      <select class="field" id="editRate" style="width:auto">
+        <option value="0">بدون تقييم</option>
+        <option value="1">★</option><option value="2">★★</option><option value="3">★★★</option>
+        <option value="4">★★★★</option><option value="5">★★★★★</option>
+      </select>
+      <label class="row" style="gap:6px"><input type="checkbox" id="editFav"> ⭐ مفضلة</label>
+    </div>
+    <input id="coverFile" type="file" accept="image/*" hidden>
+    <textarea class="field" id="editNote" rows="2" placeholder="ملاحظة"></textarea>
+    <div class="modal-actions">
+      <button class="btn">حفظ</button>
+      <button class="btn secondary" type="button" id="cancelEdit">إلغاء</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="inviteDlg">
+  <form id="inviteForm" style="display:grid;gap:9px">
+    <h3>دعوة صديق</h3>
+    <p class="muted" style="font-size:.85rem">رمز الغرفة: <b id="invCode"></b></p>
+    <div class="row" style="flex-wrap:nowrap">
+      <input class="field ltr" id="invCC" value="+213" style="width:90px" inputmode="tel">
+      <input class="field ltr" id="invNum" inputmode="tel" placeholder="رقم الهاتف">
+    </div>
+    <div class="row">
+      <button type="button" class="btn" id="invWA">واتساب</button>
+      <button type="button" class="btn secondary" id="invSMS">SMS</button>
+      <button type="button" class="btn secondary" id="invTel">📞 اتصال</button>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn secondary" id="invClose">إغلاق</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="profileEditDlg">
+  <form id="profileEditForm">
+    <h3>✏️ تعديل الملف</h3>
+    <div class="modal-body">
+      <div>
+        <label class="muted" style="font-size:.85rem">الغلاف</label>
+        <div class="cover-presets" id="coverPresets"></div>
+        <div class="row" style="margin-top:8px">
+          <button type="button" class="btn secondary small" id="pickCoverFile">🖼 رفع غلاف</button>
+          <input type="file" id="coverFile2" accept="image/*" hidden>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <div class="pc-avatar" id="peAvatar">
+          <img id="peAvatarImg" style="display:none">
+          <span id="peAvatarLetter">؟</span>
+          <label class="edit-badge" for="peFile">📷</label>
+        </div>
+        <input type="file" id="peFile" accept="image/*" hidden>
+        <button type="button" class="btn secondary small" id="peRemovePhoto" style="margin-top:8px">إزالة الصورة</button>
+      </div>
+      <div class="form-row-2">
+        <div>
+          <label class="muted" style="font-size:.85rem">الاسم</label>
+          <input class="field" id="peName" placeholder="اسمك" maxlength="24" required>
+        </div>
+        <div>
+          <label class="muted" style="font-size:.85rem">@username</label>
+          <input class="field ltr" id="peUsername" placeholder="username" maxlength="20" pattern="[a-z0-9_]+">
+          <div class="username-check" id="usernameCheck"></div>
+        </div>
+      </div>
+      <div>
+        <label class="muted" style="font-size:.85rem">نبذة</label>
+        <textarea class="field" id="peBio" placeholder="اكتب شيئاً عنك…" maxlength="200" rows="3"></textarea>
+        <div class="char-count" id="bioCount">0 / 200</div>
+      </div>
+      <div>
+        <label class="muted" style="font-size:.85rem">الحالة</label>
+        <select class="field" id="peStatus">
+          <option value="online">🟢 متصل</option>
+          <option value="busy">🔴 مشغول</option>
+          <option value="away">🟡 بعيد</option>
+          <option value="offline">⚪ مخفي</option>
+        </select>
+      </div>
+      <div>
+        <label class="muted" style="font-size:.85rem">لون الأفاتار</label>
+        <div id="peColors" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"></div>
+      </div>
+    </div>
+    <div class="modal-actions" style="margin-top:14px">
+      <button class="btn">حفظ</button>
+      <button class="btn secondary" type="button" id="peCancel">إلغاء</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="roleDlg">
+  <form id="roleForm">
+    <h3>تعيين دور</h3>
+    <p class="muted">المستخدم: <b id="roleUserName"></b> <span class="uid-chip" id="roleUserUid"></span></p>
+    <select class="field" id="roleSelect">
+      <option value="user">👤 مستخدم</option>
+      <option value="viewer">👁 مشاهد</option>
+      <option value="moderator">🎬 مشرف</option>
+      <option value="admin">👑 مسؤول</option>
+      <option value="banned">🚫 محظور</option>
+    </select>
+    <label class="row" style="gap:8px;margin-top:10px"><input type="checkbox" id="roleBanAll"> حظر من جميع الغرف</label>
+    <div class="modal-actions">
+      <button class="btn">حفظ</button>
+      <button class="btn secondary" type="button" id="roleCancel">إلغاء</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="notifPanel" class="notif-panel hidden">
+  <h3>🔔 الإشعارات <button type="button" id="notifClose">✕</button></h3>
+  <div id="notifList"></div>
+</div>
+<div id="globalBanner" class="global-banner hidden"></div>
+<div id="banScreen" class="banscreen hidden">
+  <div class="banbox">
+    <h1>🚫 حسابك محظور</h1>
+    <p>تم حظر حسابك من استخدام التطبيق.</p>
+    <div class="ban-reason" id="banReason"></div>
+    <p class="muted">تواصل مع المسؤول.</p>
+    <button class="btn secondary" id="banSignOut">تسجيل الخروج</button>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+/* سيتم وضع JavaScript هنا في الجزء 3 من 3 */
+</script>
+
+</body>
+</html>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const STORE='series',PASS='masalsalati.pass.v2',OLDPASS='pw',THEME='masalsalati.theme';
+let items=[],filter='',current='',hls=null,blobUrl='',zoom=1,rate=1,editing=null,quietUntil=0,offset=0,clientId=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2),toastTimer;
+let sfilter='',sortMode='add',autoNext=true;
+try{sortMode=localStorage.getItem('masalsalati.sort')||'add';autoNext=localStorage.getItem('masalsalati.auto')!=='0'}catch{}
+let appHidden=false,resumeOnReturn=true,leaveOnHide=false;
+try{leaveOnHide=localStorage.getItem('masalsalati.leaveOnHide')==='1'}catch{}
+
+const IDB_NAME='masalsalati',IDB_STORE='covers';
+function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open(IDB_NAME,1);r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains(IDB_STORE))db.createObjectStore(IDB_STORE)};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbPut(key,val){try{const db=await idbOpen();return new Promise((res,rej)=>{const tx=db.transaction(IDB_STORE,'readwrite');tx.objectStore(IDB_STORE).put(val,key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}catch(e){console.warn('idbPut',e)}}
+async function idbGet(key){try{const db=await idbOpen();return new Promise((res,rej)=>{const tx=db.transaction(IDB_STORE,'readonly');const rq=tx.objectStore(IDB_STORE).get(key);rq.onsuccess=()=>res(rq.result||null);rq.onerror=()=>rej(rq.error)})}catch(e){return null}}
+async function idbDel(key){try{const db=await idbOpen();return new Promise((res,rej)=>{const tx=db.transaction(IDB_STORE,'readwrite');tx.objectStore(IDB_STORE).delete(key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}catch(e){}}
+
+const FIREBASE={apiKey:'AIzaSyA554xb9R93xUYWLUZnyq0ynZC_GFrcrAQ',authDomain:'masalsalati.firebaseapp.com',databaseURL:'https://masalsalati-default-rtdb.europe-west1.firebasedatabase.app',projectId:'masalsalati',storageBucket:'masalsalati.firebasestorage.app',messagingSenderId:'208310042451',appId:'1:208310042451:web:c048ebcef34cfae4ab6ba6'};
+const say=(t,type='')=>{const e=$('message');e.textContent=t;e.className='status '+type};
+const roomSay=(t,type='')=>{if(type==='bad'&&t)toast(t);$('roomStatus').textContent=t;$('roomStatus').className='status '+type};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.add('hidden'),2600)}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+const isDataCover=c=>typeof c==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(c);
+const okCover=c=>typeof c==='string'&&c.length<80000&&(/^https?:\/\//i.test(c)||isDataCover(c));
+const coverCache=new Map();
+async function resolveCover(i){if(!i||!i.c)return '';if(!isDataCover(i.c))return i.c;if(coverCache.has(i.u))return coverCache.get(i.u);const v=await idbGet(i.u);if(v){coverCache.set(i.u,v);return v}await idbPut(i.u,i.c);coverCache.set(i.u,i.c);return i.c}
+
+async function load(){
+  try{const x=JSON.parse(localStorage.getItem(STORE)||'[]');items=Array.isArray(x)?x.filter(v=>v&&typeof v.u==='string'&&/^https?:/i.test(v.u)).slice(0,1000):[]}catch{items=[]}
+  const need=items.filter(i=>i.c==='idb');
+  await Promise.all(need.map(async i=>{const v=await idbGet(i.u);if(v){i.c=v;coverCache.set(i.u,v)}else i.c=''}));
+  render();
+  $('savedAt').textContent=localStorage.getItem('masalsalati.saved')||'—';
+}
+let saveQueue=Promise.resolve();
+function save(){
+  saveQueue=saveQueue.then(async()=>{
+    try{
+      const slim=items.map(i=>{if(i.c&&isDataCover(i.c)){idbPut(i.u,i.c);return {...i,c:'idb'}}return i});
+      localStorage.setItem(STORE,JSON.stringify(slim));
+      const t=new Date().toLocaleString('ar-DZ');
+      localStorage.setItem('masalsalati.saved',t);
+      $('savedAt').textContent=t;
+    }catch(e){say('تعذّر الحفظ: '+e.message,'bad')}
+  });
+  return saveQueue;
+}
+const label=i=>(i.n||domain(i.u))+(i.k!=='m'&&i.e?' · الحلقة '+i.e:'');
+function domain(u){try{return new URL(u).hostname}catch{return u}}
+
+function render(){
+  renderHome();
+  const q=$('search').value.trim().toLowerCase();
+  const filtered=items.filter(i=>(!filter||(filter==='f'?i.f:(i.k||'s')===filter))&&(!sfilter||i.st===sfilter)&&((i.n||'')+' '+i.u+' '+(i.o||'')).toLowerCase().includes(q));
+  sortList(filtered);
+  $('totalCount').textContent=items.length;
+  $('seriesCount').textContent=items.filter(i=>(i.k||'s')==='s').length;
+  $('movieCount').textContent=items.filter(i=>i.k==='m').length;
+  document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+  const list=$('list');list.replaceChildren();
+  if(!filtered.length){const d=document.createElement('div');d.className='empty';d.textContent=items.length?'لا توجد نتائج مطابقة.':'مكتبتك فارغة. أضف أول عمل.';list.append(d);return}
+  filtered.forEach(i=>{
+    const row=document.createElement('div');row.className='item';
+    const main=document.createElement('button');main.className='item-main';
+    const b=document.createElement('b');b.textContent=label(i);
+    const small=document.createElement('small');small.textContent=(i.k==='m'?'فيلم':'مسلسل')+(i.st?' · '+ST[i.st]:'')+(i.t>0?' · استكمال من '+clock(i.t):'')+(i.o?' · '+i.o:'');
+    const tx=document.createElement('div');tx.append(b,small,stars(i));
+    main.append(thumb(i),tx);main.onclick=()=>play(i.u);
+    const acts=document.createElement('div');acts.className='item-actions';
+    const edit=document.createElement('button');edit.className='iconbtn';edit.textContent='تعديل';edit.onclick=()=>openEditor(i);
+    const del=document.createElement('button');del.className='iconbtn';del.textContent='حذف';
+    del.onclick=()=>{if(confirm('حذف هذا العنصر؟')){const key=i.u;items=items.filter(x=>x!==i);idbDel(key);coverCache.delete(key);save();render()}};
+    const fav=document.createElement('button');fav.className='iconbtn';fav.textContent=i.f?'⭐':'☆';
+    fav.onclick=()=>{i.f=!i.f;save();render()};
+    acts.append(fav,edit,del);row.append(main,acts);list.append(row);
+  });
+}
+function clock(n){n=Math.max(0,Math.floor(n||0));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+const video=()=>$('screen').querySelector('video');
+function frame(src){const f=document.createElement('iframe');f.src=src;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';return f}
+
+function play(raw){
+  let u;try{u=new URL(String(raw||'').trim());if(!['http:','https:'].includes(u.protocol))throw 0}catch{return say('الرابط غير صحيح.','bad')}
+  current=u.href;try{localStorage.setItem('masalsalati.last',current)}catch{}
+  $('url').value=current;
+  if(hls){hls.destroy();hls=null}
+  if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}
+  $('screen').classList.remove('site');
+  let el;const host=u.hostname.replace(/^(www|m)\./,''),path=u.pathname;let id=null,m;
+  if(host==='youtu.be')id=path.slice(1);
+  else if(host==='youtube.com'||host==='youtube-nocookie.com')id=u.searchParams.get('v')||(path.match(/^\/(?:shorts|embed|live)\/([\w-]+)/)||[])[1];
+  if(id)el=frame('https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1');
+  else if(host==='vimeo.com'&&(m=path.match(/^\/(\d+)/)))el=frame('https://player.vimeo.com/video/'+m[1]+'?autoplay=1');
+  else if((host==='dailymotion.com'&&(m=path.match(/\/video\/([\w]+)/)))||(host==='dai.ly'&&(m=path.match(/\/([\w]+)/))))el=frame('https://www.dailymotion.com/embed/video/'+m[1]+'?autoplay=1');
+  else if(/\.(mp4|webm|ogg|m4v|m3u8)$/i.test(path)){
+    el=document.createElement('video');el.controls=true;el.autoplay=true;el.playsInline=true;el.preload='metadata';
+    el.addEventListener('loadedmetadata',()=>{const i=items.find(x=>x.u===current);if(i&&i.t>5&&i.t<el.duration-10)el.currentTime=i.t});
+    el.addEventListener('timeupdate',()=>{const i=items.find(x=>x.u===current);if(i&&el.currentTime>5){i.t=el.currentTime;saveProgressDebounced()}});
+    el.addEventListener('ended',onEnded);
+    el.addEventListener('error',()=>say('تعذّر تشغيل الفيديو.','bad'));
+    if(/\.m3u8$/i.test(path)&&window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:true});hls.loadSource(current);hls.attachMedia(el)}
+    else if(el.canPlayType('application/vnd.apple.mpegurl'))el.src=current;
+    else el.src=current;
+  }else{
+    el=frame(current);$('screen').classList.add('site');
+    say('هذا رابط صفحة ويب. قد يمنع الموقع تشغيله داخل إطار.');
+    const a=document.createElement('a');a.href=current;a.target='_blank';a.rel='noopener noreferrer';a.className='btn secondary small';a.textContent='فتح في المتصفح';$('message').append(' ',a);
+  }
+  $('screen').replaceChildren(el);
+  const it=items.find(x=>x.u===current);
+  if(it){it.w=Date.now();saveProgressDebounced()}
+  $('kind').value=it?.k||'s';$('name').value=it?.n||'';$('ep').value=it?.e||'';
+  $('now').textContent=it?label(it):($('name').value||domain(current));
+  $('playerBadge').textContent='قيد التشغيل';
+  $('seekbar').classList.toggle('hidden',!el.matches('video'));
+  zoom=1;rate=1;$('speed').textContent='السرعة 1×';$('loop').textContent='↻ تكرار: لا';
+  if(!it){items.unshift({u:current,t:0,k:$('kind').value,n:$('name').value.trim(),e:$('ep').value,o:'',w:Date.now()});items=items.slice(0,1000);save()}
+  render();sendRoomState();if(!remotePlay)show('player');
+}
+let saveTimer;function saveProgressDebounced(){clearTimeout(saveTimer);saveTimer=setTimeout(save,2500)}
+
+$('playForm').onsubmit=e=>{e.preventDefault();play($('url').value)};
+$('url').addEventListener('paste',()=>setTimeout(()=>{if($('url').value.trim())play($('url').value)},100));
+$('paste').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t.trim())play(t);else say('الحافظة فارغة')}catch{$('url').focus();say('اضغط مطولاً على خانة الرابط.')}};
+$('next').onclick=()=>{if(!current)return say('شغّل حلقة أولاً.');const ext=current.match(/\.(mp4|m4v|m3u8|webm|ogg)(\?.*)?$/i),base=ext?current.slice(0,ext.index):current,m=base.match(/^(.*?)(\d+)(\D*)$/);if(!m)return say('لم أجد رقم الحلقة.');if($('ep').value)$('ep').value=+$('ep').value+1;play(m[1]+String(+m[2]+1).padStart(m[2].length,'0')+m[3]+(ext?ext[0]:''))};
+$('saveCurrent').onclick=()=>{if(!current)return say('لا يوجد رابط.');const i=items.find(x=>x.u===current);if(i){i.n=$('name').value.trim();i.k=$('kind').value;i.e=$('ep').value}else items.unshift({u:current,n:$('name').value.trim(),k:$('kind').value,e:$('ep').value,t:0,o:'',w:Date.now()});save();render();toast('تم الحفظ')};
+['name','ep','kind'].forEach(id=>$(id).addEventListener('change',()=>{const i=items.find(x=>x.u===current);if(i){i.n=$('name').value.trim();i.e=$('ep').value;i.k=$('kind').value;$('now').textContent=label(i);save();render()}}));
+$('search').oninput=render;
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+
+function openEditor(i){editing=i||null;$('editTitle').textContent=i?'تعديل العمل':'إضافة عمل';$('editName').value=i?.n||$('name').value||'';$('editKind').value=i?.k||$('kind').value;$('editEp').value=i?.e||$('ep').value||'';$('editUrl').value=i?.u||current||'';$('editNote').value=i?.o||'';$('editStatus').value=i?.st||'';$('editCover').value=i?.c||'';$('editRate').value=String(i?.r||0);$('editFav').checked=!!i?.f;$('editor').showModal()}
+$('addItem').onclick=()=>openEditor(null);
+$('cancelEdit').onclick=()=>$('editor').close();
+$('editForm').onsubmit=async e=>{
+  e.preventDefault();
+  let u;try{u=new URL($('editUrl').value.trim());if(!['http:','https:'].includes(u.protocol))throw 0}catch{return toast('الرابط غير صحيح')}
+  const cv=$('editCover').value.trim();
+  if(cv&&!okCover(cv))return toast('رابط الغلاف غير صالح');
+  let cover=cv;
+  if(cover&&isDataCover(cover)){await idbPut(u.href,cover);coverCache.set(u.href,cover);cover='idb'}
+  const data={st:$('editStatus').value,c:cover,r:+$('editRate').value||0,f:$('editFav').checked,u:u.href,n:$('editName').value.trim(),k:$('editKind').value,e:$('editEp').value,t:editing?.u===u.href?(editing.t||0):0,o:$('editNote').value.trim(),w:Date.now()};
+  if(editing)Object.assign(editing,data);
+  else{const old=items.find(x=>x.u===data.u);if(old)Object.assign(old,data);else items.unshift(data)}
+  save();render();$('editor').close();toast('تم الحفظ');
+};
+$('editPickCover').onclick=()=>$('coverFile').click();
+$('coverFile').onchange=()=>{
+  const f=$('coverFile').files[0];if(!f)return;
+  const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{
+    const W=200,H=300,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+    const x=cv.getContext('2d'),sc=Math.max(W/img.width,H/img.height),w=img.width*sc,h=img.height*sc;
+    x.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+    const dataUrl=cv.toDataURL('image/jpeg',.65);
+    $('editCover').value=dataUrl;
+    if(editing&&editing.u){idbPut(editing.u,dataUrl);coverCache.set(editing.u,dataUrl)}
+    URL.revokeObjectURL(u);toast('تم تجهيز الغلاف');
+  };
+  img.onerror=()=>{URL.revokeObjectURL(u);toast('تعذّر قراءة الصورة')};
+  img.src=u;$('coverFile').value='';
+};
+function setZoom(z){zoom=Math.max(.5,Math.min(2.5,z));const el=$('screen').firstElementChild;if(el)el.style.transform='scale('+zoom+')'}
+$('zoomIn').onclick=()=>setZoom(zoom+.2);
+$('zoomOut').onclick=()=>setZoom(zoom-.2);
+function seek(n){const v=video();if(v)v.currentTime=Math.max(0,Math.min(v.duration||Infinity,v.currentTime+n));else say('التقديم للفيديو المباشر فقط.')}
+$('back').onclick=()=>seek(-10);
+$('forward').onclick=()=>seek(10);
+$('speed').onclick=()=>{const v=video();if(!v)return say('للفيديو المباشر فقط.');rate=rate>=2?1:Math.round((rate+.25)*100)/100;v.playbackRate=rate;$('speed').textContent='السرعة '+rate+'×'};
+$('fit').onclick=()=>{const v=video();if(v)v.style.objectFit=v.style.objectFit==='cover'?'contain':'cover'};
+$('loop').onclick=()=>{const v=video();if(v){v.loop=!v.loop;$('loop').textContent='↻ تكرار: '+(v.loop?'نعم':'لا')}};
+$('playPause').onclick=()=>{const v=video();if(v)v.paused?v.play():v.pause()};
+$('progress').oninput=()=>{const v=video();if(v&&isFinite(v.duration))v.currentTime=$('progress').value/1000*v.duration};
+setInterval(()=>{const v=video();$('seekbar').classList.toggle('hidden',!v);if(v){$('playPause').textContent=v.paused?'▶':'Ⅱ';if(v.duration&&isFinite(v.duration)){$('progress').value=v.currentTime/v.duration*1000;$('time').textContent=clock(v.currentTime)+' / '+clock(v.duration)}}},500);
+$('full').onclick=async()=>{try{await $('screen').requestFullscreen?.()}catch{}$('playerBadge').textContent='ملء الشاشة'};
+$('exitFull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();$('playerBadge').textContent='قيد التشغيل'};
+$('pip').onclick=async()=>{const v=video();if(!v)return say('للفيديو المباشر فقط.');try{document.pictureInPictureElement?await document.exitPictureInPicture():await v.requestPictureInPicture()}catch{say('هذه الميزة غير مدعومة.')}};
+$('download').onclick=()=>{if(!/\.(mp4|webm|m4v|ogg)(\?|#|$)/i.test(current))return say('التنزيل للروابط المباشرة فقط.');const a=document.createElement('a');a.href=current;a.download='';a.target='_blank';a.rel='noopener';a.click();say('قد يفتح الفيديو في المتصفح.')};
+$('rotate').onclick=async()=>{try{if(!document.fullscreenElement)await $('screen').requestFullscreen();await screen.orientation.lock(screen.orientation.type.startsWith('portrait')?'landscape':'portrait')}catch{say('فعّل التدوير التلقائي.')}};
+$('pick').onclick=()=>$('localVideo').click();
+$('localVideo').onchange=()=>{const f=$('localVideo').files[0];if(!f)return;if(hls){hls.destroy();hls=null}if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(f);current='';const v=document.createElement('video');v.src=blobUrl;v.controls=true;v.autoplay=true;v.playsInline=true;v.onerror=()=>say('صيغة غير مدعومة.');$('screen').classList.remove('site');$('screen').replaceChildren(v);$('now').textContent=f.name;$('url').value='';$('seekbar').classList.remove('hidden');say('تم فتح الفيديو المحلي.')};
+$('screen').addEventListener('dblclick',e=>{const v=video();if(!v)return;const r=$('screen').getBoundingClientRect();v.currentTime+=e.clientX>r.left+r.width/2?10:-10});
+
+async function exportData(){
+  const full=await Promise.all(items.map(async i=>{if(i.c==='idb'){const v=await idbGet(i.u);return {...i,c:v||''}}return i}));
+  const data={app:'masalsalati',version:3,exportedAt:new Date().toISOString(),items:full};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');const u=URL.createObjectURL(blob);
+  a.href=u;a.download='masalsalati-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('تم إنشاء النسخة الاحتياطية');
+}
+$('export').onclick=exportData;
+$('import').onclick=()=>$('importFile').click();
+$('importFile').onchange=async()=>{
+  const f=$('importFile').files[0];if(!f)return;
+  try{
+    const raw=JSON.parse(await f.text());const data=Array.isArray(raw)?raw:raw.items;
+    if(!Array.isArray(data))throw 0;
+    const clean=data.filter(x=>x&&typeof x.u==='string'&&/^https?:\/\//i.test(x.u)).map(x=>({u:x.u,n:String(x.n||''),k:x.k==='m'?'m':'s',e:String(x.e||''),t:Math.max(0,Number(x.t)||0),o:String(x.o||''),c:okCover(x.c)?x.c:'',r:Math.min(5,Math.max(0,Number(x.r)||0)),f:!!x.f,st:['w','p','d'].includes(x.st)?x.st:'',w:Number(x.w)||Date.now()}));
+    if(!confirm('سيتم دمج '+clean.length+' عنصر مع المكتبة الحالية. متابعة؟'))return;
+    const map=new Map(items.map(x=>[x.u,x]));
+    clean.forEach(x=>{if(!map.has(x.u)){x.w=x.w||Date.now();map.set(x.u,x)}else if(!map.get(x.u).t&&x.t)map.get(x.u).t=x.t});
+    const merged=[...map.values()].slice(0,1000);
+    await Promise.all(merged.map(async x=>{if(x.c&&isDataCover(x.c)){await idbPut(x.u,x.c);coverCache.set(x.u,x.c)}}));
+    items=merged.map(i=>i.c&&isDataCover(i.c)?{...i,c:'idb'}:i);
+    save();render();toast('تم الاستيراد');
+  }catch{toast('ملف غير صالح')}finally{$('importFile').value=''}
+};
+
+const enc=new TextEncoder();
+async function hashPass(p,salt){const data=await crypto.subtle.digest('SHA-256',enc.encode(salt+':'+p));return Array.from(new Uint8Array(data)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function setupLock(){
+  let record=localStorage.getItem(PASS);
+  if(!record){const old=localStorage.getItem(OLDPASS);if(old){$('lockHint').textContent='أدخل رمزك السابق'}else $('lockHint').textContent='أنشئ رمز دخول من 4 خانات أو أكثر'}
+  else $('lockHint').textContent='أدخل رمز الدخول';
+  $('lockForm').onsubmit=async e=>{
+    e.preventDefault();const p=$('lockPass').value;let rec=localStorage.getItem(PASS);
+    if(rec){try{const r=JSON.parse(rec);if(await hashPass(p,r.s)!==r.h)throw 0}catch{$('lockError').textContent='رمز الدخول غير صحيح';return}}
+    else{const old=localStorage.getItem(OLDPASS);if(old){const legacy=(t)=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.codePointAt(0),16777619);return String(h>>>0)};if(legacy(p)!==old){$('lockError').textContent='الرمز السابق غير صحيح';return}}
+    else if(p.length<4){$('lockError').textContent='4 خانات على الأقل';return}
+    const salt=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36);
+    localStorage.setItem(PASS,JSON.stringify({s:salt,h:await hashPass(p,salt)}));localStorage.removeItem(OLDPASS)}
+    $('lockscreen').classList.add('hidden');$('lockPass').value='';$('lockError').textContent='';
+  };
+  $('resetLock').onclick=async()=>{if(!confirm('إعادة ضبط رمز الدخول؟'))return;localStorage.removeItem(PASS);localStorage.removeItem(OLDPASS);$('lockHint').textContent='أنشئ رمز دخول جديداً';$('lockError').textContent='تمت الإزالة.'};
+  $('changePass').onclick=()=>{const p=prompt('رمز الدخول الجديد:');if(p===null)return;if(p.length<4)return toast('الرمز قصير');const salt=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36);hashPass(p,salt).then(h=>{localStorage.setItem(PASS,JSON.stringify({s:salt,h}));toast('تم التغيير')})};
+}
+
+let curView='home',unread=0;
+const VIEWS=['home','player','library','rooms','settings','profile','admin'];
+function setUnread(n){unread=n;const t=n>99?'99+':String(n);$('navBadge').textContent=t;$('navBadge').classList.toggle('hidden',!n);$('miniUnread').textContent=n?'('+t+')':''}
+function show(v){
+  if(!VIEWS.includes(v))v='home';
+  if(v==='profile'&&(!auth||!auth.currentUser)){toast('سجّل الدخول أولاً');v='home'}
+  if(v==='admin'&&!isAdmin){toast('🛡️ للمسؤولين فقط');v='home'}
+  curView=v;
+  if(v==='rooms')setUnread(0);
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('active',e.id==='v-'+v));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  if(location.hash!=='#'+v)location.hash=v;
+  window.scrollTo(0,0);
+  if(v==='admin'){adminTab='users';document.querySelectorAll('#adminTabs button').forEach(x=>x.classList.toggle('active',x.dataset.at==='users'));renderAdminContent();updateAdminStats()}
+}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+const stars=i=>{const s=document.createElement('span');s.className='stars';if(i.r>0)s.textContent='★'.repeat(i.r)+'☆'.repeat(5-i.r);return s};
+function thumb(i){const d=document.createElement('div');d.className='thumb';if(!i.c){d.textContent=i.k==='m'?'🎬':'📺';return d}if(!isDataCover(i.c)&&okCover(i.c)){const im=document.createElement('img');im.className='thumb';im.src=i.c;im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>im.replaceWith(d);return im}const im=document.createElement('img');im.className='thumb';im.alt='';im.loading='lazy';im.src=coverCache.get(i.u)||'';resolveCover(i).then(src=>{if(src&&im.src!==src)im.src=src});im.onerror=()=>im.replaceWith(d);return im}
+function card(i){const c=document.createElement('button');c.className='card';if(i.c&&okCover(i.c)){const im=document.createElement('img');im.className='cardimg';im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.src=coverCache.get(i.u)||(isDataCover(i.c)?'':i.c);if(isDataCover(i.c))resolveCover(i).then(s=>{if(s&&im.src!==s)im.src=s});im.onerror=()=>im.remove();c.append(im)}const b=document.createElement('b');b.textContent=label(i);const m=document.createElement('small');m.className='muted';m.textContent=(i.k==='m'?'فيلم':'مسلسل')+(i.t>0?' · '+clock(i.t):'');c.append(b,m,stars(i));c.onclick=()=>play(i.u);return c}
+function renderHome(){
+  const h=new Date().getHours();$('greet').textContent=h<12?'صباح الخير ☀':h<18?'نهارك سعيد 🌤':'مساء الخير 🌙';
+  let last='';try{last=localStorage.getItem('masalsalati.last')||''}catch{}
+  const it=items.find(x=>x.u===last)||null;
+  $('heroTitle').textContent=it?label(it):'ابدأ مشاهدتك';
+  $('heroSub').textContent=it?(it.t>0?'تابع من '+clock(it.t):'جاهز للتشغيل'):'أضف أول عمل';
+  $('hero').style.backgroundImage=it&&okCover(it.c)&&!isDataCover(it.c)?'linear-gradient(90deg,#14183af0,#14183a99),url('+JSON.stringify(it.c)+')':'';
+  $('hero').style.backgroundSize='cover';$('hero').style.backgroundPosition='center';
+  $('heroBtn').textContent=it?'▶ تابع':'＋ إضافة';$('heroBtn').onclick=()=>it?play(it.u):openEditor(null);
+  const inRoom=!!base;$('roomBanner').classList.toggle('hidden',!inRoom);$('roomMini').classList.toggle('hidden',!inRoom);
+  if(inRoom){$('rbCode').textContent=$('rpCode').textContent;$('miniCode').textContent=$('rpCode').textContent}
+  const box=$('recent');box.replaceChildren();items.slice(0,8).forEach(i=>box.append(card(i)));
+  $('recentWrap').classList.toggle('hidden',!items.length);
+  const fv=items.filter(i=>i.f).slice(0,12),fb=$('favs');fb.replaceChildren();fv.forEach(i=>fb.append(card(i)));
+  $('favWrap').classList.toggle('hidden',!fv.length);
+}
+$('favCurrent').onclick=()=>{if(!current)return say('شغّل عملاً أولاً.');let i=items.find(x=>x.u===current);if(!i){i={u:current,n:$('name').value.trim(),k:$('kind').value,e:$('ep').value,t:0,o:'',w:Date.now()};items.unshift(i)}i.f=!i.f;save();render();toast(i.f?'أُضيف للمفضلة ⭐':'أُزيل')};
+$('homeForm').onsubmit=e=>{e.preventDefault();const u=$('homeUrl').value.trim();if(!u)return;play(u);$('homeUrl').value=''};
+$('qAdd').onclick=()=>openEditor(null);$('qPaste').onclick=()=>$('paste').click();$('qCreate').onclick=()=>{$('createRoom').click();if(!base)show('rooms')};$('qJoin').onclick=()=>{show('rooms');setTimeout(()=>$('roomCode').focus(),50)};
+$('roomBanner').onclick=()=>show('rooms');$('roomMini').onclick=()=>show('rooms');$('goWatch').onclick=()=>show('player');$('allLib').onclick=()=>show('library');
+function invPhone(){const cc=$('invCC').value.trim(),n=$('invNum').value.trim();let d;if(n.startsWith('+'))d=n.replace(/\D/g,'');else if(n.startsWith('00'))d=n.replace(/\D/g,'').slice(2);else d=cc.replace(/\D/g,'')+n.replace(/\D/g,'').replace(/^0+/,'');if(d.length<8||d.length>15)return '';try{localStorage.setItem('masalsalati.cc',cc)}catch{}return d}
+function invText(){const c=$('rpCode').textContent,l=location.protocol==='file:'?'':location.href.split('#')[0]+'#join='+c;return 'انضم لغرفتي في مسلسلاتي 🎬\nرمز الغرفة: '+c+(l?'\n'+l:'')}
+$('inviteBtn').onclick=()=>{$('invCode').textContent=$('rpCode').textContent;try{$('invCC').value=localStorage.getItem('masalsalati.cc')||'+213'}catch{}$('inviteDlg').showModal()};
+$('inviteForm').onsubmit=e=>e.preventDefault();
+$('invClose').onclick=()=>$('inviteDlg').close();
+$('invWA').onclick=()=>{const d=invPhone();if(!d)return toast('رقم غير صالح');window.open('https://wa.me/'+d+'?text='+encodeURIComponent(invText()),'_blank','noopener')};
+$('invSMS').onclick=()=>{const d=invPhone();if(!d)return toast('رقم غير صالح');location.href='sms:+'+d+(/iPad|iPhone|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(invText())};
+$('invTel').onclick=()=>{const d=invPhone();if(!d)return toast('رقم غير صالح');location.href='tel:+'+d};
+let pendingJoin='';
+{const mj=location.hash.match(/^#join=([A-Za-z0-9]{6})$/i);if(mj){pendingJoin=mj[1].toUpperCase();$('roomCode').value=pendingJoin;location.hash='rooms';roomSay('للانضمام للغرفة '+pendingJoin+' سجّل الدخول.')}}
+const ST={w:'أشاهده',p:'أريد مشاهدته',d:'أكملته'};
+function sortList(a){if(sortMode==='name')a.sort((x,y)=>(x.n||'').localeCompare(y.n||'','ar'));else if(sortMode==='rate')a.sort((x,y)=>(y.r||0)-(x.r||0));else if(sortMode==='watch')a.sort((x,y)=>(y.w||0)-(x.w||0));else a.sort((x,y)=>(y.w||0)-(x.w||0)||(y.t||0)-(x.t||0))}
+document.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{sfilter=b.dataset.sf;document.querySelectorAll('[data-sf]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('sortSel').value=sortMode;$('sortSel').onchange=()=>{sortMode=$('sortSel').value;try{localStorage.setItem('masalsalati.sort',sortMode)}catch{}render()};
+function setAuto(){$('autoNext').textContent='⏭ التالي: '+(autoNext?'نعم':'لا')}
+setAuto();
+$('autoNext').onclick=()=>{autoNext=!autoNext;try{localStorage.setItem('masalsalati.auto',autoNext?'1':'0')}catch{}setAuto()};
+function onEnded(){const i=items.find(x=>x.u===current);if(i){i.t=0;if(i.k==='m')i.st='d';else if(!i.st)i.st='w';save();render()}if(!autoNext||(i&&i.k==='m'))return;if(base&&!isHost())return;setTimeout(()=>{if(!video()||video().ended)$('next').click()},1200)}
+$('leaveOnHideChk').checked=leaveOnHide;
+$('leaveOnHideChk').onchange=()=>{leaveOnHide=$('leaveOnHideChk').checked;try{localStorage.setItem('masalsalati.leaveOnHide',leaveOnHide?'1':'0')}catch{}toast(leaveOnHide?'سيتم المغادرة عند الخروج':'سأبقى')};
+$('themeBtn').onclick=()=>{const light=document.body.dataset.theme!=='light';if(light){document.body.dataset.theme='light';document.documentElement.style.colorScheme='light';document.documentElement.style.setProperty('--bg','#eef1f8');document.documentElement.style.setProperty('--panel','#fff');document.documentElement.style.setProperty('--panel2','#e9edf6');document.documentElement.style.setProperty('--line','#d4dbea');document.documentElement.style.setProperty('--text','#1b2438');document.documentElement.style.setProperty('--muted','#66728e');document.documentElement.style.setProperty('--shadow','0 18px 55px #1a25401a');$('themeBtn').textContent='☾ المظهر'}else{document.body.dataset.theme='dark';document.documentElement.style.colorScheme='dark';[['--bg','#0c1020'],['--panel','#151b30'],['--panel2','#1c2540'],['--line','#2a3555'],['--text','#f5f7ff'],['--muted','#9da9c7'],['--shadow','0 18px 55px #0005']].forEach(([k,v])=>document.documentElement.style.setProperty(k,v));$('themeBtn').textContent='☀ المظهر'}localStorage.setItem(THEME,document.body.dataset.theme)};
+if(localStorage.getItem(THEME)==='light')$('themeBtn').click();
