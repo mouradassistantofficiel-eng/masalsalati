@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101321"><meta name="description" content="مسلسلاتي V8.6 — مكتبتك ومشغل المشاهدة">
-<title>مسلسلاتي | V1.1.15</title>
+<title>مسلسلاتي | V1.1.16</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0c1020;--panel:#151b30;--panel2:#1c2540;--line:#2a3555;--text:#f5f7ff;--muted:#9da9c7;--accent:#e7b85c;--accent2:#ffda87;--good:#43c59e;--bad:#ff7185;--shadow:0 18px 55px #0005}
@@ -45,7 +45,7 @@
 <body>
 <div id="lockscreen" class="lockscreen"><div class="lockbox"><div class="logo">▶</div><h1 style="margin:0">مسلسلاتي</h1><p class="muted" id="lockHint">أنشئ رمز دخول محلياً لحماية التطبيق على هذا الجهاز</p><form id="lockForm" style="display:grid;gap:10px;margin-top:16px"><input class="field ltr" id="lockPass" type="password" minlength="4" placeholder="رمز الدخول" autocomplete="current-password" required><button class="btn">دخول</button></form><button class="btn secondary small" id="resetLock" style="margin-top:10px">إعادة ضبط رمز الدخول</button><p class="muted" style="font-size:.78rem;margin:12px 0 0">إعادة ضبط الرمز لا تحذف مكتبتك أو سجل المشاهدة.</p><p id="lockError" class="status bad"></p></div></div>
 <div class="shell" id="app">
-<header class="top"><div class="brand"><div class="logo">▶</div><div><h1>مسلسلاتي <span style="color:var(--accent);font-size:.85em">V1.1.15</span></h1><p>مكتبتك السينمائية ومكانك للمشاهدة</p></div></div><div class="actions"><button class="btn secondary" id="themeBtn">☀ المظهر</button><button class="btn secondary" id="googleBtn">حساب Google</button><button class="btn secondary hidden" id="logoutBtn">خروج</button></div></header>
+<header class="top"><div class="brand"><div class="logo">▶</div><div><h1>مسلسلاتي <span style="color:var(--accent);font-size:.85em">V1.1.16</span></h1><p>مكتبتك السينمائية ومكانك للمشاهدة</p></div></div><div class="actions"><button class="btn secondary" id="themeBtn">☀ المظهر</button><button class="btn secondary" id="googleBtn">حساب Google</button><button class="btn secondary hidden" id="logoutBtn">خروج</button></div></header>
 <section class="panel home-panel" data-view="home" id="homeView"><div class="section-head"><h2>الرئيسية</h2><span class="muted" id="welcomeName">مرحباً بك في مسلسلاتي</span></div><div class="stats"><div class="stat"><b id="homeItems">0</b><span>عناصر مكتبتي</span></div><div class="stat"><b id="homeSeries">0</b><span>مسلسلات</span></div><div class="stat"><b id="homeMovies">0</b><span>أفلام</span></div></div><div class="section-head"><h3>آخر الإعلانات</h3><span class="muted" id="noticeCount">0</span></div><div id="homeAnnouncements" class="list"><div class="empty">لا توجد إعلانات حالياً.</div></div><p class="muted">استخدم الشريط السفلي للتنقل بين أقسام التطبيق.</p></section>
 <div class="layout"><main>
 <section class="panel player-panel" data-view="watch" id="watchView"><div class="section-head"><h2>مشغل الفيديو</h2><span class="muted" id="playerBadge">جاهز للمشاهدة</span></div><div id="screen" class="screen"><div class="placeholder"><div class="playicon">▷</div><b>أهلاً بك في مسلسلاتي</b><p>أدخل رابط الحلقة لتبدأ المشاهدة</p></div></div><div class="player-title"><strong id="now">لا يوجد محتوى قيد التشغيل</strong><button class="btn secondary small" id="exitFull">إغلاق ملء الشاشة</button></div><div class="seekbar hidden" id="seekbar"><button class="tool" id="playPause">▶</button><input type="range" id="progress" min="0" max="1000" value="0"><span class="time" id="time">00:00 / 00:00</span></div>
@@ -81,7 +81,7 @@
 <div id="incomingCallBox" class="hidden" style="margin-top:10px"><p id="incomingCallText" class="status">مكالمة واردة</p><button class="btn" id="acceptCall">قبول المكالمة</button><button class="btn secondary" id="declineCall">رفض</button></div>
 <p class="muted" style="font-size:.78rem;margin-bottom:0">قد تحتاج المكالمات إلى خادم TURN للعمل عبر بعض شبكات الهاتف. إعدادات Firebase الأمنية مطلوبة.</p></section>
 <section class="panel" data-view="dev"><div class="section-head"><h2>إدارة البيانات والنسخ الاحتياطي</h2><span>💾</span></div><p class="muted" style="margin-top:0">احفظ مكتبتك في ملف واستعدها على أي جهاز.</p><div class="row"><button class="btn" id="export">⬇ نسخة احتياطية</button><button class="btn secondary" id="import">⬆ استرجاع نسخة</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><div class="divider"></div><div class="row" style="justify-content:space-between"><span class="muted">آخر حفظ محلي</span><b id="savedAt">—</b></div><p class="muted" style="font-size:.8rem">تُحفظ التغييرات تلقائياً على هذا الجهاز. احتفظ بنسخة احتياطية دورية.</p></section>
-<section class="panel" data-view="profile"><div class="section-head"><h2>الحساب والخصوصية</h2><span>🔐</span></div><p class="muted" id="authState">يمكنك تسجيل الدخول بحساب Google لاستخدام الغرف المشتركة.</p><button class="btn secondary" id="changePass" style="width:100%">تغيير رمز الدخول المحلي</button><p class="muted" style="font-size:.78rem;margin-bottom:0">رمز الدخول المحلي حماية لهذا الجهاز فقط، وليس بديلاً عن تسجيل الدخول الآمن.</p></section><section class="panel hidden" id="adminPanel" data-view="members"><div class="section-head"><h2>الإدارة ومتابعة الأعضاء</h2><span class="status" id="adminState">يتطلب صلاحية المسؤول</span></div><div class="stats"><div class="stat"><b id="memberCount">0</b><span>الأعضاء</span></div><div class="stat"><b id="announcementCount">0</b><span>الإعلانات</span></div><div class="stat"><b id="warningCount">0</b><span>التحذيرات</span></div></div><div class="divider"></div><h3>مركز الإعلانات والإشعارات</h3><label class="muted" for="noticeAudience">جهة الإرسال</label><select class="field" id="noticeAudience"><option value="all">جميع الأعضاء</option><option value="member">عضو محدد</option></select><select class="field" id="noticeTarget" hidden><option value="">اختر العضو</option></select><label class="muted" for="noticeKind">نوع الرسالة</label><select class="field" id="noticeKind"><option value="announcement">إعلان</option><option value="notification">تنبيه</option><option value="warning">تحذير إداري</option></select><input class="field" id="announcementTitle" maxlength="100" placeholder="عنوان الإعلان أو التنبيه"><textarea class="field" id="announcementBody" rows="3" maxlength="2000" placeholder="اكتب نص الرسالة للأعضاء"></textarea><button class="btn" id="sendAnnouncement" type="button">إرسال الآن</button><p class="muted" id="noticeSendStatus" style="font-size:.8rem">يمكن الإرسال للجميع أو لعضو محدد. ستظهر الرسائل داخل التطبيق.</p><div class="divider"></div><h3>إدارة الأعضاء</h3><input class="field" id="memberSearch" placeholder="بحث بالاسم أو UID أو البريد"><div id="membersList" class="list"><div class="empty">سجّل الدخول بصلاحية المسؤول لعرض الأعضاء.</div></div><p class="muted" style="font-size:.82rem">الرتب: محرر (إضافة وتعديل)، مشاهد (قراءة فقط)، زائر (وصول محدود). ترقية مستوى الملف الشخصي مستقلة عن رتبة الصلاحيات.</p></section><section class="panel hidden" data-view="dev" id="devPanel"><div class="section-head"><h2>مركز التطوير</h2><span class="muted">V8.6</span></div><div class="social-user"><b>حالة Firebase</b><p class="muted" id="firebaseHealth">جارٍ الفحص…</p></div><div class="social-user"><b>حماية الصلاحيات</b><p class="muted">يجب ضبط Firebase Security Rules للسماح للمسؤول المعتمد فقط بتعديل الأدوار والشارات والميزات. لا تمنح صلاحية المسؤول من واجهة عامة.</p><p class="muted">المسؤول الأول: سجّل دخولك بحساب Google، انسخ UID من ملفك الشخصي، ثم أنشئ admins/UID بقيمة true في Firebase Realtime Database.</p></div><div class="social-user"><b>معلومات الإصدار</b><p class="muted">V8.5 — إصلاح الإشعارات والإدارة والملف الشخصي.</p></div></section></aside></div><div class="footer">مسلسلاتي V1.1.15 · منصة المشاهدة والمجتمع</div></div>
+<section class="panel" data-view="profile"><div class="section-head"><h2>الحساب والخصوصية</h2><span>🔐</span></div><p class="muted" id="authState">يمكنك تسجيل الدخول بحساب Google لاستخدام الغرف المشتركة.</p><button class="btn secondary" id="changePass" style="width:100%">تغيير رمز الدخول المحلي</button><p class="muted" style="font-size:.78rem;margin-bottom:0">رمز الدخول المحلي حماية لهذا الجهاز فقط، وليس بديلاً عن تسجيل الدخول الآمن.</p></section><section class="panel hidden" id="adminPanel" data-view="members"><div class="section-head"><h2>الإدارة ومتابعة الأعضاء</h2><span class="status" id="adminState">يتطلب صلاحية المسؤول</span></div><div class="stats"><div class="stat"><b id="memberCount">0</b><span>الأعضاء</span></div><div class="stat"><b id="announcementCount">0</b><span>الإعلانات</span></div><div class="stat"><b id="warningCount">0</b><span>التحذيرات</span></div></div><div class="divider"></div><h3>مركز الإعلانات والإشعارات</h3><label class="muted" for="noticeAudience">جهة الإرسال</label><select class="field" id="noticeAudience"><option value="all">جميع الأعضاء</option><option value="member">عضو محدد</option></select><select class="field" id="noticeTarget" hidden><option value="">اختر العضو</option></select><label class="muted" for="noticeKind">نوع الرسالة</label><select class="field" id="noticeKind"><option value="announcement">إعلان</option><option value="notification">تنبيه</option><option value="warning">تحذير إداري</option></select><input class="field" id="announcementTitle" maxlength="100" placeholder="عنوان الإعلان أو التنبيه"><textarea class="field" id="announcementBody" rows="3" maxlength="2000" placeholder="اكتب نص الرسالة للأعضاء"></textarea><button class="btn" id="sendAnnouncement" type="button">إرسال الآن</button><p class="muted" id="noticeSendStatus" style="font-size:.8rem">يمكن الإرسال للجميع أو لعضو محدد. ستظهر الرسائل داخل التطبيق.</p><div class="divider"></div><h3>إدارة الأعضاء</h3><input class="field" id="memberSearch" placeholder="بحث بالاسم أو UID أو البريد"><div id="membersList" class="list"><div class="empty">سجّل الدخول بصلاحية المسؤول لعرض الأعضاء.</div></div><p class="muted" style="font-size:.82rem">الرتب: محرر (إضافة وتعديل)، مشاهد (قراءة فقط)، زائر (وصول محدود). ترقية مستوى الملف الشخصي مستقلة عن رتبة الصلاحيات.</p></section><section class="panel hidden" data-view="dev" id="devPanel"><div class="section-head"><h2>مركز التطوير</h2><span class="muted">V8.6</span></div><div class="social-user"><b>حالة Firebase</b><p class="muted" id="firebaseHealth">جارٍ الفحص…</p></div><div class="social-user"><b>حماية الصلاحيات</b><p class="muted">يجب ضبط Firebase Security Rules للسماح للمسؤول المعتمد فقط بتعديل الأدوار والشارات والميزات. لا تمنح صلاحية المسؤول من واجهة عامة.</p><p class="muted">المسؤول الأول: سجّل دخولك بحساب Google، انسخ UID من ملفك الشخصي، ثم أنشئ admins/UID بقيمة true في Firebase Realtime Database.</p></div><div class="social-user"><b>معلومات الإصدار</b><p class="muted">V8.5 — إصلاح الإشعارات والإدارة والملف الشخصي.</p></div></section></aside></div><div class="footer">مسلسلاتي V1.1.16 · منصة المشاهدة والمجتمع</div></div>
 <dialog class="modal" id="profileEditor"><form id="profileEditForm"><h3>تعديل الملف الشخصي</h3><div class="profile-preview"><img id="profilePhotoPreview" alt="معاينة الصورة" src=""><div style="flex:1"><label class="muted" for="profilePhotoFile">تغيير الصورة الشخصية</label><input class="field" id="profilePhotoFile" type="file" accept="image/png,image/jpeg,image/webp"></div></div><input class="field" id="profileName" maxlength="50" placeholder="الاسم الظاهر" required><input class="field" id="profileHandle" maxlength="24" placeholder="اسم المستخدم (مثال: mourad_01)"><input class="field" id="profileBio" maxlength="180" placeholder="نبذة قصيرة"><label class="muted">معرّف الحساب (UID)</label><input class="field ltr" id="profileUid" readonly><div class="modal-actions"><button class="btn">حفظ التعديلات</button><button class="btn secondary" type="button" id="cancelProfileEdit">إلغاء</button></div></form></dialog>
 <nav class="bottom-nav" id="bottomNav" aria-label="التنقل الرئيسي"><button class="nav-item active" data-nav="home"><span>⌂</span><small>الرئيسية</small></button><button class="nav-item" data-nav="profile"><span>◉</span><small>ملفي</small></button><button class="nav-item" data-nav="rooms"><span>◌</span><small>الغرف</small></button><button class="nav-item" data-nav="watch"><span>▷</span><small>المشاهدة</small></button><button class="nav-item" data-nav="dev"><span>⚙</span><small>التطوير</small></button><button class="nav-item admin-nav hidden" data-nav="members"><span>♧</span><small>الأعضاء</small></button></nav>
 <dialog class="modal" id="editor"><form id="editForm"><h3 id="editTitle">إضافة عمل إلى مكتبتي</h3><input class="field" id="editName" placeholder="اسم العمل" required><select class="field" id="editKind"><option value="s">مسلسل</option><option value="m">فيلم</option></select><input class="field" id="editEp" type="number" min="1" placeholder="رقم الحلقة"><input class="field ltr" id="editUrl" placeholder="رابط الحلقة https://" required><textarea class="field" id="editNote" rows="2" placeholder="ملاحظة (اختياري)"></textarea><div class="modal-actions"><button class="btn">حفظ</button><button class="btn secondary" type="button" id="cancelEdit">إلغاء</button></div></form></dialog><div id="toast" class="toast hidden"></div>
@@ -1010,6 +1010,68 @@ setInterval(()=>{
   const z=d.quiz;quiz.hidden=!z;if(z){qText.textContent=z.winner?'🏆 الفائز: '+z.winner.name+' (+'+z.pts+' 🪙)':'🧩 '+z.q+' · '+z.pts+' 🪙';send.hidden=!!z.winner}
 },700);
 }
+// V1.1.16: الرسائل الخاصة بين الأصدقاء
+{
+const mk=(t,x,c)=>{const e=document.createElement(t);e.textContent=x||'';if(c)e.className=c;return e};
+const btn=(x,f,c='btn small')=>{const b=mk('button',x,c);b.type='button';b.onclick=f;return b};
+const sheet=mk('div','','dm'),head=mk('div','','dm-head'),title=mk('b'),body=mk('div','','dm-body'),form=mk('form','','dm-form'),input=mk('input','','field'),list=mk('div','','dm-body');
+input.placeholder='اكتب رسالة...';input.maxLength=500;
+const submit=mk('button','➤','btn');form.append(input,submit);sheet.hidden=true;
+const fab=btn('💬',()=>showList(),'dm-fab');fab.hidden=true;
+const close=btn('✕',()=>{stop();sheet.hidden=true},'btn secondary small');
+head.append(btn('‹',()=>showList(),'btn secondary small'),title,close);sheet.append(head,list,body,form);document.body.append(sheet,fab);
+let friends={},unread={},frRef=null,inRef=null,chatRef=null,peer='';
+const stop=()=>{chatRef?.off();chatRef=null;peer=''};
+const clock=t=>new Date(t).toLocaleTimeString('ar-DZ',{hour:'2-digit',minute:'2-digit'});
+const nameOf=id=>friends[id]?.name||'صديق';
+function count(){const n=Object.keys(unread).length;fab.textContent=n?'💬 '+n:'💬';fab.classList.toggle('new',n>0)}
+function drawList(){
+  list.replaceChildren(...Object.keys(friends).sort((a,b)=>(unread[b]?.at||0)-(unread[a]?.at||0)).map(id=>{
+    const r=btn('',()=>openChat(id),'dm-row'),av=mk('span',Array.from(nameOf(id))[0],'dm-av'),txt=mk('span');
+    txt.append(mk('b',nameOf(id)),mk('small',unread[id]?unread[id].text:'اضغط للمراسلة'));r.append(av,txt);
+    if(unread[id])r.append(mk('span','جديد','dm-new'));return r;
+  }));
+  if(!list.children.length)list.append(mk('p','لا يوجد أصدقاء بعد. أرسل طلب صداقة من «ملفي»، وبعد قبوله يمكنكما المراسلة.','muted'));
+}
+function showList(){stop();sheet.hidden=false;title.textContent='💬 الرسائل';list.hidden=false;body.hidden=form.hidden=true;head.firstChild.hidden=true;drawList()}
+function openChat(id){
+  if(!friends[id])return toast('المراسلة متاحة بعد قبول طلب الصداقة');
+  stop();peer=id;sheet.hidden=false;list.hidden=true;body.hidden=form.hidden=false;head.firstChild.hidden=false;title.textContent=nameOf(id);body.replaceChildren();
+  const pair=[uid(),id].sort();chatRef=db.ref('dms/'+pair[0]+'/'+pair[1]).limitToLast(60);
+  chatRef.on('value',s=>{
+    if(peer!==id)return;
+    body.replaceChildren(...Object.values(s.val()||{}).sort((a,b)=>a.at-b.at).map(m=>{const d=mk('div','','bubble'+(m.from===uid()?' mine':''));d.append(mk('span',m.text),mk('small',clock(m.at)));return d}));
+    if(!body.children.length)body.append(mk('p','ابدأ المحادثة 👋','muted'));
+    body.scrollTop=body.scrollHeight;
+    db.ref('dmInbox/'+uid()+'/'+id).remove().catch(()=>{});
+  },()=>body.replaceChildren(mk('p','تعذّر فتح المحادثة: حدّث قواعد Firebase.','muted')));
+}
+form.onsubmit=async e=>{
+  e.preventDefault();const text=input.value.trim(),id=peer;if(!text||!id)return;input.value='';
+  const pair=[uid(),id].sort(),at=firebase.database.ServerValue.TIMESTAMP;
+  try{
+    await db.ref('dms/'+pair[0]+'/'+pair[1]+'/'+Date.now()+'_'+uid().slice(0,5)).set({from:uid(),text,at});
+    await db.ref('dmInbox/'+id+'/'+uid()).set({text:text.slice(0,60),at});
+  }catch{input.value=text;toast('لم تُرسل الرسالة')}
+};
+function decorate(){
+  $('friendsList').querySelectorAll('.social-user').forEach(box=>{
+    const id=box.querySelector('small')?.textContent,row=box.querySelector('.row');
+    if(id&&row&&!row.querySelector('[data-dm]')){const b=btn('💬 مراسلة',()=>openChat(id));b.dataset.dm='1';row.append(b)}
+  });
+}
+new MutationObserver(decorate).observe($('friendsList'),{childList:true,subtree:true});decorate();
+auth?.onAuthStateChanged(u=>{
+  frRef?.off();inRef?.off();stop();friends={};unread={};sheet.hidden=true;fab.hidden=!u;count();if(!u)return;
+  frRef=db.ref('friends/'+u.uid);frRef.on('value',s=>{friends=s.val()||{};if(peer&&!friends[peer])showList();else if(!sheet.hidden&&!peer)drawList()},()=>{});
+  let first=true;
+  inRef=db.ref('dmInbox/'+u.uid);inRef.on('value',s=>{
+    const next=s.val()||{};
+    if(!first)Object.keys(next).forEach(id=>{if(id!==peer&&next[id].at!==unread[id]?.at)toast('💬 رسالة من '+nameOf(id))});
+    first=false;unread=next;if(peer)delete unread[peer];count();if(!sheet.hidden&&!peer)drawList();
+  },()=>{});
+});
+}
 })();
 </script><style>
 .tab-off{display:none!important}
@@ -1174,5 +1236,21 @@ body.in-room .chat-box .chat-messages{flex:1;height:0;min-height:80px;max-height
 .live-seat.talking .seat-avatar{animation:ring 1s infinite;border-radius:50%}
 @keyframes ring{0%{box-shadow:0 0 0 0 #4ade80cc}100%{box-shadow:0 0 0 9px #4ade8000}}
 .chat-msg b{cursor:pointer}
+</style>
+<style>
+.dm-fab{position:fixed;z-index:45;bottom:82px;left:12px;min-width:48px;height:48px;padding:0 10px;border-radius:99px;border:0;font-size:1.15rem;font-weight:800;color:#201a10;background:linear-gradient(135deg,#ffe29a,#e7a84c);box-shadow:0 6px 18px #0007}
+.dm-fab[hidden],body.in-room .dm-fab{display:none}.dm-fab.new{background:linear-gradient(135deg,#ff8aa8,#fe2c55);color:#fff}
+.dm{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;max-width:640px;margin:auto}
+.dm[hidden],.dm [hidden]{display:none!important}
+.dm-head{display:flex;align-items:center;gap:8px;padding:10px;border-bottom:1px solid #e7b85c33}.dm-head b{flex:1}
+.dm-body{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+.bubble{align-self:flex-start;max-width:80%;padding:6px 11px;border-radius:18px 18px 18px 4px;background:#ffffff14;overflow-wrap:anywhere}
+.bubble.mine{align-self:flex-end;border-radius:18px 18px 4px 18px;background:linear-gradient(135deg,#6d5bd0,#4b3a9e);color:#fff}
+.bubble small{display:block;font-size:.62rem;opacity:.7}
+.dm-row{display:flex;align-items:center;gap:10px;text-align:start;background:#ffffff0d;border:0;border-radius:16px;padding:9px;color:var(--text);font:inherit}
+.dm-row>span:nth-child(2){flex:1;min-width:0}.dm-row small{display:block;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#6d5bd0;color:#fff;font-weight:800;flex:none}
+.dm-new{background:#fe2c55;color:#fff;border-radius:99px;padding:0 8px;font-size:.65rem}
+.dm-form{display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}.dm-form input{flex:1;min-width:0;border-radius:99px}
 </style>
 </body></html>
