@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101321"><meta name="description" content="مسلسلاتي V8.6 — مكتبتك ومشغل المشاهدة">
-<title>مسلسلاتي | V10.0</title>
+<title>مسلسلاتي | V10.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0c1020;--panel:#151b30;--panel2:#1c2540;--line:#2a3555;--text:#f5f7ff;--muted:#9da9c7;--accent:#e7b85c;--accent2:#ffda87;--good:#43c59e;--bad:#ff7185;--shadow:0 18px 55px #0005}
@@ -45,7 +45,7 @@
 <body>
 <div id="lockscreen" class="lockscreen"><div class="lockbox"><div class="logo">▶</div><h1 style="margin:0">مسلسلاتي</h1><p class="muted" id="lockHint">أنشئ رمز دخول محلياً لحماية التطبيق على هذا الجهاز</p><form id="lockForm" style="display:grid;gap:10px;margin-top:16px"><input class="field ltr" id="lockPass" type="password" minlength="4" placeholder="رمز الدخول" autocomplete="current-password" required><button class="btn">دخول</button></form><button class="btn secondary small" id="resetLock" style="margin-top:10px">إعادة ضبط رمز الدخول</button><p class="muted" style="font-size:.78rem;margin:12px 0 0">إعادة ضبط الرمز لا تحذف مكتبتك أو سجل المشاهدة.</p><p id="lockError" class="status bad"></p></div></div>
 <div class="shell" id="app">
-<header class="top"><div class="brand"><div class="logo">▶</div><div><h1>مسلسلاتي <span style="color:var(--accent);font-size:.85em">V10.0</span></h1><p>مكتبتك السينمائية ومكانك للمشاهدة</p></div></div><div class="actions"><button class="btn secondary" id="themeBtn">☀ المظهر</button><button class="btn secondary" id="googleBtn">حساب Google</button><button class="btn secondary hidden" id="logoutBtn">خروج</button></div></header>
+<header class="top"><div class="brand"><div class="logo">▶</div><div><h1>مسلسلاتي <span style="color:var(--accent);font-size:.85em">V10.1</span></h1><p>مكتبتك السينمائية ومكانك للمشاهدة</p></div></div><div class="actions"><button class="btn secondary" id="themeBtn">☀ المظهر</button><button class="btn secondary" id="googleBtn">حساب Google</button><button class="btn secondary hidden" id="logoutBtn">خروج</button></div></header>
 <section class="panel home-panel" data-view="home" id="homeView"><div class="section-head"><h2>الرئيسية</h2><span class="muted" id="welcomeName">مرحباً بك في مسلسلاتي</span></div><div class="stats"><div class="stat"><b id="homeItems">0</b><span>عناصر مكتبتي</span></div><div class="stat"><b id="homeSeries">0</b><span>مسلسلات</span></div><div class="stat"><b id="homeMovies">0</b><span>أفلام</span></div></div><div class="section-head"><h3>آخر الإعلانات</h3><span class="muted" id="noticeCount">0</span></div><div id="homeAnnouncements" class="list"><div class="empty">لا توجد إعلانات حالياً.</div></div><p class="muted">استخدم الشريط السفلي للتنقل بين أقسام التطبيق.</p></section>
 <div class="layout"><main>
 <section class="panel player-panel" data-view="watch" id="watchView"><div class="section-head"><h2>مشغل الفيديو</h2><span class="muted" id="playerBadge">جاهز للمشاهدة</span></div><div id="screen" class="screen"><div class="placeholder"><div class="playicon">▷</div><b>أهلاً بك في مسلسلاتي</b><p>أدخل رابط الحلقة لتبدأ المشاهدة</p></div></div><div class="player-title"><strong id="now">لا يوجد محتوى قيد التشغيل</strong><button class="btn secondary small" id="exitFull">إغلاق ملء الشاشة</button></div><div class="seekbar hidden" id="seekbar"><button class="tool" id="playPause">▶</button><input type="range" id="progress" min="0" max="1000" value="0"><span class="time" id="time">00:00 / 00:00</span></div>
@@ -81,7 +81,7 @@
 <div id="incomingCallBox" class="hidden" style="margin-top:10px"><p id="incomingCallText" class="status">مكالمة واردة</p><button class="btn" id="acceptCall">قبول المكالمة</button><button class="btn secondary" id="declineCall">رفض</button></div>
 <p class="muted" style="font-size:.78rem;margin-bottom:0">قد تحتاج المكالمات إلى خادم TURN للعمل عبر بعض شبكات الهاتف. إعدادات Firebase الأمنية مطلوبة.</p></section>
 <section class="panel" data-view="dev"><div class="section-head"><h2>إدارة البيانات والنسخ الاحتياطي</h2><span>💾</span></div><p class="muted" style="margin-top:0">احفظ مكتبتك في ملف واستعدها على أي جهاز.</p><div class="row"><button class="btn" id="export">⬇ نسخة احتياطية</button><button class="btn secondary" id="import">⬆ استرجاع نسخة</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><div class="divider"></div><div class="row" style="justify-content:space-between"><span class="muted">آخر حفظ محلي</span><b id="savedAt">—</b></div><p class="muted" style="font-size:.8rem">تُحفظ التغييرات تلقائياً على هذا الجهاز. احتفظ بنسخة احتياطية دورية.</p></section>
-<section class="panel" data-view="profile"><div class="section-head"><h2>الحساب والخصوصية</h2><span>🔐</span></div><p class="muted" id="authState">يمكنك تسجيل الدخول بحساب Google لاستخدام الغرف المشتركة.</p><button class="btn secondary" id="changePass" style="width:100%">تغيير رمز الدخول المحلي</button><p class="muted" style="font-size:.78rem;margin-bottom:0">رمز الدخول المحلي حماية لهذا الجهاز فقط، وليس بديلاً عن تسجيل الدخول الآمن.</p></section><section class="panel hidden" id="adminPanel" data-view="members"><div class="section-head"><h2>الإدارة ومتابعة الأعضاء</h2><span class="status" id="adminState">يتطلب صلاحية المسؤول</span></div><div class="stats"><div class="stat"><b id="memberCount">0</b><span>الأعضاء</span></div><div class="stat"><b id="announcementCount">0</b><span>الإعلانات</span></div><div class="stat"><b id="warningCount">0</b><span>التحذيرات</span></div></div><div class="divider"></div><h3>مركز الإعلانات والإشعارات</h3><label class="muted" for="noticeAudience">جهة الإرسال</label><select class="field" id="noticeAudience"><option value="all">جميع الأعضاء</option><option value="member">عضو محدد</option></select><select class="field" id="noticeTarget" hidden><option value="">اختر العضو</option></select><label class="muted" for="noticeKind">نوع الرسالة</label><select class="field" id="noticeKind"><option value="announcement">إعلان</option><option value="notification">تنبيه</option><option value="warning">تحذير إداري</option></select><input class="field" id="announcementTitle" maxlength="100" placeholder="عنوان الإعلان أو التنبيه"><textarea class="field" id="announcementBody" rows="3" maxlength="2000" placeholder="اكتب نص الرسالة للأعضاء"></textarea><button class="btn" id="sendAnnouncement" type="button">إرسال الآن</button><p class="muted" id="noticeSendStatus" style="font-size:.8rem">يمكن الإرسال للجميع أو لعضو محدد. ستظهر الرسائل داخل التطبيق.</p><div class="divider"></div><h3>إدارة الأعضاء</h3><input class="field" id="memberSearch" placeholder="بحث بالاسم أو UID أو البريد"><div id="membersList" class="list"><div class="empty">سجّل الدخول بصلاحية المسؤول لعرض الأعضاء.</div></div><p class="muted" style="font-size:.82rem">الرتب: محرر (إضافة وتعديل)، مشاهد (قراءة فقط)، زائر (وصول محدود). ترقية مستوى الملف الشخصي مستقلة عن رتبة الصلاحيات.</p></section><section class="panel hidden" data-view="dev" id="devPanel"><div class="section-head"><h2>مركز التطوير</h2><span class="muted">V8.6</span></div><div class="social-user"><b>حالة Firebase</b><p class="muted" id="firebaseHealth">جارٍ الفحص…</p></div><div class="social-user"><b>حماية الصلاحيات</b><p class="muted">يجب ضبط Firebase Security Rules للسماح للمسؤول المعتمد فقط بتعديل الأدوار والشارات والميزات. لا تمنح صلاحية المسؤول من واجهة عامة.</p><p class="muted">المسؤول الأول: سجّل دخولك بحساب Google، انسخ UID من ملفك الشخصي، ثم أنشئ admins/UID بقيمة true في Firebase Realtime Database.</p></div><div class="social-user"><b>معلومات الإصدار</b><p class="muted">V8.5 — إصلاح الإشعارات والإدارة والملف الشخصي.</p></div></section></aside></div><div class="footer">مسلسلاتي V10.0 · منصة المشاهدة والمجتمع</div></div>
+<section class="panel" data-view="profile"><div class="section-head"><h2>الحساب والخصوصية</h2><span>🔐</span></div><p class="muted" id="authState">يمكنك تسجيل الدخول بحساب Google لاستخدام الغرف المشتركة.</p><button class="btn secondary" id="changePass" style="width:100%">تغيير رمز الدخول المحلي</button><p class="muted" style="font-size:.78rem;margin-bottom:0">رمز الدخول المحلي حماية لهذا الجهاز فقط، وليس بديلاً عن تسجيل الدخول الآمن.</p></section><section class="panel hidden" id="adminPanel" data-view="members"><div class="section-head"><h2>الإدارة ومتابعة الأعضاء</h2><span class="status" id="adminState">يتطلب صلاحية المسؤول</span></div><div class="stats"><div class="stat"><b id="memberCount">0</b><span>الأعضاء</span></div><div class="stat"><b id="announcementCount">0</b><span>الإعلانات</span></div><div class="stat"><b id="warningCount">0</b><span>التحذيرات</span></div></div><div class="divider"></div><h3>مركز الإعلانات والإشعارات</h3><label class="muted" for="noticeAudience">جهة الإرسال</label><select class="field" id="noticeAudience"><option value="all">جميع الأعضاء</option><option value="member">عضو محدد</option></select><select class="field" id="noticeTarget" hidden><option value="">اختر العضو</option></select><label class="muted" for="noticeKind">نوع الرسالة</label><select class="field" id="noticeKind"><option value="announcement">إعلان</option><option value="notification">تنبيه</option><option value="warning">تحذير إداري</option></select><input class="field" id="announcementTitle" maxlength="100" placeholder="عنوان الإعلان أو التنبيه"><textarea class="field" id="announcementBody" rows="3" maxlength="2000" placeholder="اكتب نص الرسالة للأعضاء"></textarea><button class="btn" id="sendAnnouncement" type="button">إرسال الآن</button><p class="muted" id="noticeSendStatus" style="font-size:.8rem">يمكن الإرسال للجميع أو لعضو محدد. ستظهر الرسائل داخل التطبيق.</p><div class="divider"></div><h3>إدارة الأعضاء</h3><input class="field" id="memberSearch" placeholder="بحث بالاسم أو UID أو البريد"><div id="membersList" class="list"><div class="empty">سجّل الدخول بصلاحية المسؤول لعرض الأعضاء.</div></div><p class="muted" style="font-size:.82rem">الرتب: محرر (إضافة وتعديل)، مشاهد (قراءة فقط)، زائر (وصول محدود). ترقية مستوى الملف الشخصي مستقلة عن رتبة الصلاحيات.</p></section><section class="panel hidden" data-view="dev" id="devPanel"><div class="section-head"><h2>مركز التطوير</h2><span class="muted">V8.6</span></div><div class="social-user"><b>حالة Firebase</b><p class="muted" id="firebaseHealth">جارٍ الفحص…</p></div><div class="social-user"><b>حماية الصلاحيات</b><p class="muted">يجب ضبط Firebase Security Rules للسماح للمسؤول المعتمد فقط بتعديل الأدوار والشارات والميزات. لا تمنح صلاحية المسؤول من واجهة عامة.</p><p class="muted">المسؤول الأول: سجّل دخولك بحساب Google، انسخ UID من ملفك الشخصي، ثم أنشئ admins/UID بقيمة true في Firebase Realtime Database.</p></div><div class="social-user"><b>معلومات الإصدار</b><p class="muted">V8.5 — إصلاح الإشعارات والإدارة والملف الشخصي.</p></div></section></aside></div><div class="footer">مسلسلاتي V10.1 · منصة المشاهدة والمجتمع</div></div>
 <dialog class="modal" id="profileEditor"><form id="profileEditForm"><h3>تعديل الملف الشخصي</h3><div class="profile-preview"><img id="profilePhotoPreview" alt="معاينة الصورة" src=""><div style="flex:1"><label class="muted" for="profilePhotoFile">تغيير الصورة الشخصية</label><input class="field" id="profilePhotoFile" type="file" accept="image/png,image/jpeg,image/webp"></div></div><input class="field" id="profileName" maxlength="50" placeholder="الاسم الظاهر" required><input class="field" id="profileHandle" maxlength="24" placeholder="اسم المستخدم (مثال: mourad_01)"><input class="field" id="profileBio" maxlength="180" placeholder="نبذة قصيرة"><label class="muted">معرّف الحساب (UID)</label><input class="field ltr" id="profileUid" readonly><div class="modal-actions"><button class="btn">حفظ التعديلات</button><button class="btn secondary" type="button" id="cancelProfileEdit">إلغاء</button></div></form></dialog>
 <nav class="bottom-nav" id="bottomNav" aria-label="التنقل الرئيسي"><button class="nav-item active" data-nav="home"><span>⌂</span><small>الرئيسية</small></button><button class="nav-item" data-nav="profile"><span>◉</span><small>ملفي</small></button><button class="nav-item" data-nav="rooms"><span>◌</span><small>الغرف</small></button><button class="nav-item" data-nav="watch"><span>▷</span><small>المشاهدة</small></button><button class="nav-item" data-nav="dev"><span>⚙</span><small>التطوير</small></button><button class="nav-item admin-nav hidden" data-nav="members"><span>♧</span><small>الأعضاء</small></button></nav>
 <dialog class="modal" id="editor"><form id="editForm"><h3 id="editTitle">إضافة عمل إلى مكتبتي</h3><input class="field" id="editName" placeholder="اسم العمل" required><select class="field" id="editKind"><option value="s">مسلسل</option><option value="m">فيلم</option></select><input class="field" id="editEp" type="number" min="1" placeholder="رقم الحلقة"><input class="field ltr" id="editUrl" placeholder="رابط الحلقة https://" required><textarea class="field" id="editNote" rows="2" placeholder="ملاحظة (اختياري)"></textarea><div class="modal-actions"><button class="btn">حفظ</button><button class="btn secondary" type="button" id="cancelEdit">إلغاء</button></div></form></dialog><div id="toast" class="toast hidden"></div>
@@ -273,12 +273,12 @@ $('videoJoinSeatBtn').onclick=async()=>{if(!liveRoomRef)return liveStatus('اد�
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const tier=l=>l>=60?['#e7b85c','#b8741a','👑']:l>=30?['#c084fc','#6d3bbf','💎']:l>=10?['#55a8ff','#2457b8','⭐']:['#8e9bb5','#445068','●'];
-function imoRender(d){d=d||myProfileData||{};const lv=Math.max(1,Math.min(100,+d.level||1)),[c1,c2,ic]=tier(lv),u=auth?.currentUser;let card=$('imoCard');if(!card){const head=document.querySelector('.profile-head');card=mk('div');card.id='imoCard';head.before(card);head.style.display='none';[$('saveProfile').parentElement,$('myRoleLabel')].forEach(x=>x.style.display='none')}
+function imoRender(d){d=d||myProfileData||{};const G=typeof gameUI==='object'?gameUI:null,lv=G?G.level:1,[c1,c2,ic]=tier(lv),u=auth?.currentUser;let card=$('imoCard');if(!card){const head=document.querySelector('.profile-head');card=mk('div');card.id='imoCard';head.before(card);head.style.display='none';[$('saveProfile').parentElement,$('myRoleLabel')].forEach(x=>x.style.display='none')}
 card.className='imo-card';card.style.setProperty('--c1',c1);card.style.setProperty('--c2',c2);card.replaceChildren();
-const av=mk('div','imo-av');if(d.photoURL){const im=new Image();im.src=d.photoURL;av.append(im)}else av.textContent='👤';av.append(mk('span','imo-lv',ic+' Lv.'+lv));
+const av=mk('div','imo-av');if(d.photoURL){const im=new Image();im.src=d.photoURL;av.append(im)}else av.textContent='👤';const tag=mk('span','imo-lv',ic+' Lv.'+lv);tag.style.cursor='pointer';tag.onclick=()=>G?.tap();av.append(tag);
 const nm=mk('div','imo-name');const n=mk('span','',d.name||u?.displayName||'عضو مسلسلاتي');n.style.color=d.nameColor||'var(--text)';nm.append(n);if(d.verified)nm.append(mk('span','verified-mark','✓'));
-const chips=mk('div','imo-chips');chips.append(mk('span','imo-chip gold','⭐ '+(d.title||roleName(d.role||myRole))));if(d.handle)chips.append(mk('span','imo-chip','@'+d.handle));const idc=mk('span','imo-chip','ID: '+(uid()?uid().slice(0,8):'—')+' ⧉');idc.onclick=()=>$('copyUid').click();idc.style.cursor='pointer';chips.append(idc);
-const bar=mk('div','imo-bar');const i=mk('i');i.style.width=lv+'%';bar.append(i);
+const chips=mk('div','imo-chips');chips.append(mk('span','imo-chip gold','⭐ '+(d.title||roleName(d.role||myRole))));if(d.handle)chips.append(mk('span','imo-chip','@'+d.handle));const idc=mk('span','imo-chip','ID: '+(G?.id||'—')+' ⧉');idc.onclick=()=>$('copyUid').click();idc.style.cursor='pointer';chips.append(idc);
+const bar=mk('div','imo-bar');const i=mk('i');i.style.width=(G?G.pct:0)+'%';i.style.transition='none';bar.append(i);
 const st=mk('div','imo-stats');[[lv,'المستوى'],[$('friendsCount')?.textContent||0,'الأصدقاء'],[roleName(d.role||myRole),'الرتبة']].forEach(([a,b])=>{const x=mk('div');x.append(mk('b','',a),mk('small','',b));st.append(x)});
 const bt=mk('div','imo-btns');const e=mk('button','btn','✎ تعديل الملف');e.onclick=()=>$('editMyProfile').click();const c=mk('button','btn secondary','نسخ المعرّف');c.onclick=()=>$('copyUid').click();bt.append(e,c);
 card.append(mk('div','imo-cover'),av,nm,chips,mk('p','imo-bio',d.bio||'اكتب نبذة تعريفية عن نفسك…'),bar,st,bt)}
@@ -636,6 +636,7 @@ setInterval(()=>{
 setInterval(()=>{if(pending&&liveRoomRef){const n=pending;pending=0;liveRoomRef.child('likes').transaction(v=>(v||0)+n)}},1200);
 }
 // V10: رقم من 6 أرقام، المستويات، العملة والهدايا المدفوعة
+var gameUI;
 {
 const mk=(t,x,c)=>{const e=document.createElement(t);e.textContent=x||'';if(c)e.className=c;return e};
 const btn=(x,f,c='btn small')=>{const b=mk('button',x,c);b.type='button';b.onclick=f;return b};
@@ -643,22 +644,31 @@ const TITLES=['مبتدئ','نشيط','مميز','محترف','نجم','فضي',
 const PAID=[['🏎️','سيارة',50,6],['🦁','أسد',100,7],['🏰','قصر',200,8],['🛸','مركبة',400,9],['🐉','تنين',800,10]];
 const VALUE={'🌹':1,'❤️':1,'🍫':1,'☕':1,'🎂':1,'👑':1,'💎':1,'🚀':1};PAID.forEach(g=>VALUE[g[0]]=g[2]);
 let wallet={},wref=null,idBusy=false;
-const timeLevel=()=>Math.min(5,1+Math.floor((wallet.minutes||0)/15));
-const level=()=>timeLevel()+(timeLevel()===5?Math.min(5,wallet.bought||0):0);
+const secs=()=>(wallet.minutes||0)*60+(wallet.secs||0);
+const timeLevel=()=>Math.min(5,1+Math.floor(secs()/900));
+const level=()=>Math.min(10,Math.max(wallet.grant||0,timeLevel()+(timeLevel()===5?wallet.bought||0:0)));
 const card=mk('div','','panel'),idLine=mk('h3'),lvLine=mk('h3'),info=mk('p','','muted'),ladder=mk('div','','muted'),buy=btn('',()=>{
   const lv=level();if(lv<5||lv>=10)return;const cost=COST[lv-5];
-  wref.transaction(w=>{if(!w)return w;if((w.coins||0)<cost)return;w.coins-=cost;w.bought=(w.bought||0)+1;return w}).then(r=>toast(r.committed?'مبروك المستوى الجديد':'النقاط لا تكفي')).catch(()=>toast('تعذّر الشراء'));
+  wref.transaction(w=>{if(!w)return w;if((w.coins||0)<cost)return;w.coins-=cost;if(lv<(w.grant||0)+1&&w.grant)w.grant=lv+1;else w.bought=lv-4;if(w.grant)w.grant=lv+1;return w}).then(r=>toast(r.committed?'مبروك المستوى الجديد':'النقاط لا تكفي')).catch(()=>toast('تعذّر الشراء'));
 });
 const copy=btn('📋 نسخ رقمي',()=>wallet.shortId&&navigator.clipboard?.writeText(String(wallet.shortId)).then(()=>toast('تم النسخ')),'btn secondary small');
-card.append(idLine,copy,lvLine,info,buy,ladder);
-const profile=$('myUid').closest('section');profile.prepend(card);$('myUid').hidden=true;$('copyUid').hidden=true;
+card.append(info,buy);
+const profile=$('myUid').closest('section');
+const dlg=mk('dialog'),dlgText=mk('p');
+dlg.style.cssText='margin:auto;max-width:85vw;border-radius:18px;border:1px solid var(--accent);background:var(--panel);color:var(--text);padding:16px';
+dlg.append(dlgText,btn('حسناً',()=>dlg.close()));document.body.append(dlg);
+profile.querySelector('.profile-head').before(card);
+$('copyUid').onclick=()=>wallet.shortId&&navigator.clipboard?.writeText(String(wallet.shortId)).then(()=>toast('تم نسخ رقمك'));$('myUid').hidden=true;$('copyUid').hidden=true;
 $('friendUid').placeholder='رقم صديقك (6 أرقام)';
 function draw(){
   const lv=level();idLine.textContent='🆔 رقمك: '+(wallet.shortId||'...');
   lvLine.textContent='⭐ المستوى '+lv+' · '+TITLES[lv-1];lvLine.style.color=COLORS[lv-1];
-  info.textContent='🪙 '+(wallet.coins||0)+' نقطة · '+(lv<5?'المستوى التالي بعد '+(15-(wallet.minutes||0)%15)+' دقيقة استعمال':lv<10?'اشترِ المستوى التالي بالنقاط':'أعلى مستوى');
+  info.textContent='🪙 '+(wallet.coins||0)+' نقطة · '+(lv<5?'المستوى التالي بعد '+Math.ceil((lv*900-secs())/60)+' دقيقة استعمال':lv<10?'اشترِ المستوى التالي بالنقاط':'أعلى مستوى');
   buy.hidden=lv<5||lv>=10;buy.textContent='شراء المستوى '+(lv+1)+' بـ '+COST[lv-5]+' 🪙';
   ladder.replaceChildren(...TITLES.map((t,i)=>mk('div',(i<lv?'✅ ':'🔒 ')+(i+1)+' '+t+(PAID[i-5]?' · يفتح '+PAID[i-5][0]:''))));
+  gameUI={level:lv,id:wallet.shortId,pct:lv<5?Math.min(100,(secs()%900)/9):100,tap:()=>badge.onclick()};
+  imoRender(myProfileData);
+  if($('imoCard')&&card.previousElementSibling!==$('imoCard'))$('imoCard').after(card);
   document.querySelectorAll('[data-paid]').forEach(b=>{const g=PAID[b.dataset.paid];b.style.opacity=lv>=g[3]?1:.4});
 }
 async function makeId(u){
@@ -674,13 +684,50 @@ auth?.onAuthStateChanged(u=>{
   wref=db.ref('wallet/'+u.uid);
   wref.on('value',s=>{wallet=s.val()||{};draw();if(!wallet.shortId)makeId(u.uid)},()=>info.textContent='حدّث قواعد Firebase لتفعيل المستويات');
 });
-setInterval(()=>{if(wref&&document.visibilityState==='visible')wref.child('minutes').transaction(m=>(m||0)+1)},60000);
+setInterval(()=>{if(wref&&document.visibilityState==='visible')wref.child('secs').set(firebase.database.ServerValue.increment(10)).catch(()=>{})},10000);
 const byNumber=async n=>(await db.ref('userIds/'+n).once('value')).val();
 document.addEventListener('click',e=>{
   if(e.target!==$('sendFriend'))return;const n=$('friendUid').value.trim();if(!/^\d{6}$/.test(n))return;
   e.stopPropagation();e.preventDefault();
   byNumber(n).then(id=>{if(!id)return toast('لا يوجد حساب بهذا الرقم');$('friendUid').value=id;$('sendFriend').click()}).catch(()=>toast('تعذّر البحث'));
 },true);
+// رقم المستوى بجانب الصورة وشريط التقدم
+const badge={onclick:null};
+badge.onclick=()=>{
+  const lv=level();dlgText.textContent='المستوى '+lv+' · '+TITLES[lv-1]+(PAID[lv-6]?' · يفتح هدية '+PAID[lv-6][0]:'')+(lv<5?' · المستوى التالي يُفتح بالوقت':lv<10?' · المستوى التالي يُشترى بالنقاط':' · أعلى مستوى');
+  dlg.showModal();
+};
+// رفع المستوى من المسؤول
+{
+  const sel=mk('select','','field'),num=mk('input','','field'),row=mk('div','','row'),panel=mk('div','','panel');
+  TITLES.forEach((t,i)=>{const o=mk('option',(i+1)+' · '+t);o.value=i+1;sel.append(o)});sel.value=7;
+  num.placeholder='رقم العضو (6 أرقام)';num.inputMode='numeric';
+  const set=async(id,l)=>{await db.ref('wallet/'+id).update({grant:l,bought:Math.max(0,l-5)});toast('تم تحديد المستوى '+l)};
+  row.append(btn('فتح المستوى للعضو',async()=>{if(!isAdmin)return;try{const id=await byNumber(num.value.trim());if(!id)return toast('لا يوجد حساب بهذا الرقم');await set(id,Number(sel.value))}catch{toast('تعذّر التنفيذ')}}),
+    btn('👑 ارفعني إلى الذهبي',()=>{if(isAdmin)set(uid(),7).catch(()=>toast('تعذّر التنفيذ'))},'btn secondary small'));
+  panel.append(mk('h3','مستويات الأعضاء'),num,sel,row);$('adminPanel').prepend(panel);
+}
+// دليل الاستخدام في صفحة التطوير
+{
+  const hints=[...document.querySelectorAll('[data-view] p.muted:not([id])')].filter(p=>p.textContent.trim().length>30);
+  const sections=[
+    ['الواجهات','الرئيسية، ملفي، الغرف، المشاهدة والمكتبة، التطوير. تظهر صفحة الأعضاء للمسؤول فقط.'],
+    ['رقم الحساب والأصدقاء','لكل حساب رقم من 6 أرقام. أرسل طلب الصداقة برقم صديقك، ومن قائمة الأصدقاء يمكنك دعوته إلى غرفتك.'],
+    ['المستويات','من 1 إلى 5 بوقت الاستعمال (15 دقيقة لكل مستوى). من 6 إلى 10 تُشترى بالنقاط: 100 ثم 250 ثم 500 ثم 1000 ثم 2000. اضغط رقم المستوى بجانب الصورة لمعرفة تعريفه.'],
+    ['الهدايا والنقاط','الهدية المجانية تمنح المستلم نقطة واحدة. الهدايا المدفوعة: سيارة 50 (المستوى 6)، أسد 100 (7)، قصر 200 (8)، مركبة 400 (9)، تنين 800 (10).'],
+    ['الغرف الصوتية','أنشئ غرفة أو ادخل بالرمز، اجلس على مقعد ثم شغّل الميكروفون. استعمل السماعات. المضيف يقفل المقاعد ويرفع الأيدي ويمنع الكتابة ويطرد ويحظر ويعيّن المشرفين والمحررين.'],
+    ['المشاهدة والمكتبة','الصق رابط الفيديو للمشاهدة، واحفظ أعمالك في المكتبة. بعض المواقع لا تسمح بفتحها داخل التطبيق.'],
+    ['النسخ الاحتياطي','من صفحة التطوير: تنزيل نسخة أو استرجاعها، وتفعيل النسخ التلقائي.'],
+    ['ملاحظات من الواجهات',hints.map(p=>p.textContent.trim()).join(' ')]];
+  hints.forEach(p=>p.hidden=true);
+  const panel=mk('section','','panel'),view=mk('details');panel.dataset.view='dev';view.append(mk('summary','📖 قراءة الدليل'));
+  sections.forEach(([t,x])=>view.append(mk('h3',t),mk('p',x)));
+  panel.append(mk('h3','دليل استخدام التطبيق'),view,btn('⬇ تنزيل الدليل',()=>{
+    const html='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>دليل مسلسلاتي</title><body style="font:17px/1.8 sans-serif;padding:16px"><h1>دليل مسلسلاتي</h1>'+sections.map(([t,x])=>'<h2>'+esc(t)+'</h2><p>'+esc(x)+'</p>').join('');
+    const a=mk('a'),u=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.href=u;a.download='masalsalati-guide.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
+  }));
+  const dev=document.querySelector('[data-view="dev"]');panel.hidden=dev.hidden;dev.parentElement.append(panel);
+}
 // الهدايا المدفوعة
 PAID.forEach(([icon,label,price,need],i)=>{
   const b=mk('button'),p=mk('small',price+'🪙');b.type='button';b.dataset.paid=i;p.style.fontSize='.7rem';b.append(mk('b',icon),p);
@@ -829,5 +876,5 @@ body.in-room .chat-box .chat-messages{flex:1;height:0;min-height:80px;max-height
 #hostTools[open]{position:fixed;left:8px;right:8px;bottom:76px;max-height:60vh;overflow:auto;z-index:60;background:var(--panel);border:1px solid var(--accent);border-radius:18px;padding:10px}
 #hostTools select{width:auto;padding:3px 6px}
 </style>
-<style>#friendsList small{display:none}</style>
+<style>#myAccountId{display:none}#friendsList small{display:none}</style>
 </body></html>
